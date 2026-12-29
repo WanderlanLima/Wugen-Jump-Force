@@ -17,7 +17,7 @@ jobs:
           [Console]::OutputEncoding = [Text.Encoding]::UTF8
           $d = "$env:RUNNER_TEMP\Área de Trabalho (1)\Wugen's Jump Force"
           New-Item -ItemType Directory -Force $d | Out-Null
-          Copy-Item ENVIAR.bat, enviar_jump_force.py $d
+          Copy-Item ENVIAR.bat, enviar_jump_force.py, certificados.pem $d
           $g = "$env:RUNNER_TEMP\mugen\chars\Goku"
           New-Item -ItemType Directory -Force $g | Out-Null
           "[Info]`nname=Goku`nauthor=Stardust Style`n[Files]`ncmd=a.cmd`nanim=a.air`nsprite=a.sff" | Set-Content "$g\Goku.def"
@@ -36,6 +36,6 @@ jobs:
           [Console]::OutputEncoding = [Text.Encoding]::UTF8
           $w = "$env:RUNNER_TEMP\envio"
           New-Item -ItemType Directory -Force "$w\app" | Out-Null
-          Copy-Item enviar_jump_force.py "$w\app"
+          Copy-Item enviar_jump_force.py, certificados.pem "$w\app"
           & $env:PY teste\teste.py $w
           if ($LASTEXITCODE) { exit 1 }

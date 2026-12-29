@@ -19,6 +19,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import sys
 import time
 import urllib.error
@@ -37,6 +38,7 @@ HERE = Path(__file__).resolve().parent
 WORK = HERE / "temporario"     # um zip por vez, apagado depois de enviado
 SENT = HERE / "enviados.json"  # o que já foi, para retomar sem refazer
 REPORT = HERE / "relatorio.json"
+CERTS = HERE / "certificados.pem"  # as autoridades da Mozilla
 # nada disso faz parte de um personagem (.cmd faz: são os comandos dele)
 JUNK = {".exe", ".dll", ".bat", ".com", ".scr", ".msi", ".ps1", ".vbs", ".lnk", ".url", ".db", ".ini"}
 ARCHIVES = {".zip", ".rar", ".7z"}
@@ -177,6 +179,24 @@ def build_zip(c: dict, dst: Path) -> None:
 
 # ---------- GitHub ----------
 
+def trust() -> ssl.SSLContext:
+    """As autoridades do Windows e as nossas: ele só baixa as que já usou, e
+    o endereço de envio do GitHub pode ter uma que ainda falta."""
+    c = ssl.create_default_context()
+    if CERTS.is_file():
+        c.load_verify_locations(cafile=str(CERTS))
+    return c
+
+
+def bad_cert(e: OSError) -> bool:
+    return any(isinstance(x, ssl.SSLCertVerificationError) for x in (e, getattr(e, "reason", None)))
+
+
+NO_CERT = ("O Windows não reconheceu o certificado do GitHub. Confira se a data e a hora do computador"
+           " estão certas, se o certificados.pem está na pasta deste programa e se o antivírus não"
+           " está verificando conexões HTTPS.")
+
+
 def explain(e: urllib.error.HTTPError) -> str:
     try:
         d = json.loads(e.read().decode("utf-8", "replace"))
@@ -208,7 +228,7 @@ class Body:
 
 class Gh:
     def __init__(self, token: str):
-        self.token = token
+        self.token, self.trust = token, trust()
 
     def ask(self, method: str, url: str, body=None, kind="application/json", size=None, wait=60):
         r = urllib.request.Request(url, data=body, method=method)
@@ -219,7 +239,7 @@ class Gh:
             r.add_header("Content-Type", kind)
         if size is not None:
             r.add_header("Content-Length", str(size))
-        with urllib.request.urlopen(r, timeout=wait) as a:
+        with urllib.request.urlopen(r, timeout=wait, context=self.trust) as a:
             data = a.read()
         return json.loads(data) if data else {}
 
@@ -233,6 +253,8 @@ class Gh:
                 if e.code not in (429, 500, 502, 503, 504):
                     raise
             except OSError as e:
+                if bad_cert(e):
+                    raise Stop(NO_CERT)
                 print(f"\n  sem resposta do GitHub ({e}); tentando de novo...")
             time.sleep(min(60, 5 * (n + 1)))
         raise Stop("O GitHub não respondeu. Confira a internet e abra de novo: o que já foi enviado é pulado.")
@@ -281,6 +303,15 @@ class Store:
             if not r:
                 break
             self.rels.append((r, gh.assets(r)))
+
+        # o envio usa outro endereço: melhor saber já se ele responde
+        at = urllib.parse.urlsplit(self.rels[0][0]["upload_url"])
+        try:
+            urllib.request.urlopen(f"{at.scheme}://{at.netloc}/", timeout=30, context=gh.trust).close()
+        except urllib.error.HTTPError:
+            pass
+        except OSError as e:
+            raise Stop(NO_CERT if bad_cert(e) else f"O endereço de envio do GitHub não respondeu ({e}).")
 
     @staticmethod
     def tag(k: int) -> str:
@@ -332,6 +363,8 @@ class Store:
                 elif e.code < 500 and "already_exists" not in why:
                     raise Stop(f"O GitHub recusou {name}: {why}")
             except OSError as e:
+                if bad_cert(e):
+                    raise Stop(NO_CERT)
                 why = str(e)
             print(f"\n  não foi ({why}); nova tentativa em {wait} s...")
             time.sleep(wait)
