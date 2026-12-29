@@ -1,0 +1,41 @@
+name: Teste no Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: ENVIAR.bat baixa o Python e lista, sem enviar
+        shell: pwsh
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $d = "$env:RUNNER_TEMP\Área de Trabalho (1)\Wugen's Jump Force"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Copy-Item ENVIAR.bat, enviar_jump_force.py $d
+          $g = "$env:RUNNER_TEMP\mugen\chars\Goku"
+          New-Item -ItemType Directory -Force $g | Out-Null
+          "[Info]`nname=Goku`nauthor=Stardust Style`n[Files]`ncmd=a.cmd`nanim=a.air`nsprite=a.sff" | Set-Content "$g\Goku.def"
+          'a.cmd','a.air','a.sff' | ForEach-Object { 'x' | Set-Content "$g\$_" }
+          foreach ($vez in 1, 2) {
+            "`"$env:RUNNER_TEMP\mugen`"`r`nn`r`n`r`n" | Set-Content -Encoding ascii "$env:RUNNER_TEMP\r.txt"
+            cmd /c "`"$d\ENVIAR.bat`" < `"$env:RUNNER_TEMP\r.txt`"" | Tee-Object -Variable saida
+            $t = $saida -join "`n"
+            if ($t -notmatch 'Personagens: 1,' -or $t -notmatch 'Nada foi enviado') { throw "ENVIAR.bat falhou na vez $vez" }
+            if (($t -match 'Primeira vez') -ne ($vez -eq 1)) { throw 'baixou o Python na hora errada' }
+          }
+          "PY=$d\python\python.exe" | Out-File -Append $env:GITHUB_ENV
+      - name: Envio completo contra um GitHub de mentira
+        shell: pwsh
+        run: |
+          [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          $w = "$env:RUNNER_TEMP\envio"
+          New-Item -ItemType Directory -Force "$w\app" | Out-Null
+          Copy-Item enviar_jump_force.py "$w\app"
+          & $env:PY teste\teste.py $w
+          if ($LASTEXITCODE) { exit 1 }

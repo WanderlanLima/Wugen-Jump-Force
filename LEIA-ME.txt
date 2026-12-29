@@ -1,0 +1,23 @@
+WUGEN - ENVIAR PERSONAGENS JUMP FORCE
+
+1. Extraia este .zip para uma pasta (não abra de dentro do .zip).
+   Use um disco com alguns GB livres.
+2. Abra ENVIAR.bat. Na primeira vez ele baixa o Python (11 MB) sozinho.
+   Se o Windows avisar que não conhece o arquivo: Mais informações >
+   Executar assim mesmo.
+3. Arraste a pasta do MUGEN para a janela e aperte ENTER.
+   Ele mostra o que achou. Nada é enviado antes de você confirmar com "s".
+4. Cole o token do GitHub (botão direito do mouse) e aperte ENTER.
+
+O TOKEN
+Se não tiver um: github.com > Settings > Developer settings >
+Personal access tokens > Fine-grained tokens > Generate new token.
+  Repository access: Only select repositories > Wugen-Jump-Force
+  Permissions: Contents > Read and write
+Não mostre o token a ninguém e não o guarde nesta pasta.
+
+SE PARAR NO MEIO
+Abra o ENVIAR.bat de novo com a mesma pasta. O que já foi é pulado.
+Não apague o arquivo enviados.json até terminar.
+
+A pasta do MUGEN só é lida: nada nela é mudado ou apagado.
