@@ -1,7 +1,7 @@
 @echo off
 setlocal
 title Wugen - enviar personagens Jump Force
-chcp 65001 >nul
+chcp 65001 >nul <nul
 cd /d "%~dp0"
 if exist "enviar_jump_force.py" goto temscript
 echo.
