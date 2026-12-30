@@ -1,0 +1,80 @@
+# Conserta e testa os que ficaram fora da lista (conserto/fora.txt). Os zips
+# consertados vão para o release `consertados`; os originais ficam como estão.
+name: Consertar personagens
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/consertar.yml', 'consertar.py', 'conserto/**']
+concurrency:
+  group: consertar
+  cancel-in-progress: true
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: WanderlanLima/Wugen-engine
+          path: motor
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: motor
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libasound2-dev
+      - run: cd motor && reference/fetch.sh mugen && scripts/stage-data.sh
+      - run: cd motor && cargo build --locked --release -p rugen
+      - run: cp motor/Cargo.lock luta/ && cd luta && cargo build --release --target-dir ../motor/target
+      - run: |
+          mkdir -p pronto/reference/mugen-1.1b1/chars pronto/reference/mugen-1.1b1/data pronto/dist
+          cp motor/target/release/rugen motor/target/release/luta pronto/
+          cp -r motor/reference/mugen-1.1b1/chars/kfm pronto/reference/mugen-1.1b1/chars/
+          cp -r motor/reference/mugen-1.1b1/data/. pronto/reference/mugen-1.1b1/data/
+          cp -r motor/dist/pkgdata pronto/dist/
+          python3 testar.py lista pronto/assets.json
+      - run: gh release view consertados || gh release create consertados --latest=false --title "Personagens consertados" --notes "Cópias consertadas de zips que o jogo não abria. Feitas por consertar.py; não edite à mão."
+      - uses: actions/cache/save@v4
+        with:
+          path: pronto
+          key: pronto-${{ github.run_id }}-${{ github.run_attempt }}
+    outputs:
+      key: pronto-${{ github.run_id }}-${{ github.run_attempt }}
+  parte:
+    needs: motor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: pronto
+          key: ${{ needs.motor.outputs.key }}
+          fail-on-cache-miss: true
+      - run: sudo apt-get update && sudo apt-get install -y libudev1 libasound2t64
+      - env:
+          RUGEN: ${{ github.workspace }}/pronto/rugen
+          LUTA: ${{ github.workspace }}/pronto/luta
+          DADOS: ${{ github.workspace }}/pronto/dist/pkgdata
+          MOTOR: ${{ github.workspace }}/pronto
+        run: python3 testar.py conserto pronto/assets.json ${{ matrix.n }} 12 saida
+      - run: |
+          ls saida/zips
+          for f in saida/zips/*.zip; do [ -e "$f" ] && gh release upload consertados "$f" --clobber; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conserto-${{ matrix.n }}
+          path: |
+            saida/conserto-*.jsonl
+            saida/retratos

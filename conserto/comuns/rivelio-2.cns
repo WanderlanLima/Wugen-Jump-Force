@@ -1,0 +1,5401 @@
+
+[Statedef 0]
+type=S
+physics=S
+sprpriority=0
+
+[State 0,DestroySelf]
+type=DestroySelf
+trigger1=IsHelper
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+PERSISTENT=0
+
+[State 0,2]
+type=VelSet
+trigger1=!Time
+y=0
+
+[State 0,1]
+type=ChangeAnim
+trigger1=(Anim!=0&&Anim!=7&&Anim!=10000&&Anim!=10007)
+trigger2=(Anim=7||Anim=10007)&&!AnimTime
+value=Cond(Var(51)=0,0,10000)
+
+[State 0,1]
+type=ChangeAnim
+trigger1=Anim=5||Anim=10005||Anim=6||Anim=10006
+value=Anim+2
+
+[State 0,3]
+type=VelSet
+trigger1=abs(vel x)<2
+trigger2=Time=4
+x=0
+
+[State 0,4]
+type=ChangeState
+trigger1=!alive
+value=5050
+
+[Statedef 1]
+type=S
+movetype=I
+physics=N
+anim=0+Var(51)
+ctrl=0
+
+[State 0,End]
+type=ChangeState
+trigger1=1
+value=0
+
+[Statedef 2]
+type=S
+movetype=I
+physics=N
+ctrl=0
+
+[State 0,End]
+type=Destroyself
+trigger1=RoundNo<0
+
+[Statedef 10]
+type=C
+physics=C
+anim=10+Var(51)
+
+[State 10,1]
+type=VelMul
+trigger1=!Time
+x=.75
+
+[State 10,2]
+type=ChangeState
+trigger1=!AnimTime
+value=11
+
+[Statedef 11]
+type=C
+physics=C
+anim=11+Var(51)
+sprpriority=0
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=anim=6
+value=6+Var(51)
+
+[State 0,1]
+type=ChangeAnim
+trigger1=(Anim!=11&&Anim!=6&&Anim!=2011&&Anim!=2006&&Anim!=11011&&Anim!=11006&&Anim!=13011&&Anim!=13006&&Anim!=15011&&Anim!=15006&&Anim!=17011&&Anim!=17006&&Anim!=19011&&Anim!=19006)
+trigger2=(Anim=6||anim=2006||anim=11006||anim=13006||anim=15006||anim=17006||anim=19006)&&!AnimTime
+value=11+Var(51)
+
+[Statedef 12]
+type=S
+physics=S
+anim=12+Var(51)
+
+[State 12,1]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+
+[Statedef 15]
+type=S
+movetype=I
+physics=N
+juggle=1
+velset=0,0
+ctrl=0
+anim=9998
+sprpriority=-1
+
+[State 0,End]
+type=Destroyself
+trigger1=time=-1
+
+[Statedef 20]
+type=S
+physics=S
+sprpriority=0
+
+[State 20,1]
+type=VelSet
+trigger1=Command="holdfwd"
+x=const(velocity.walk.fwd.x)
+
+[State 20,2]
+type=VelSet
+trigger1=Command="holdback"
+x=const(velocity.walk.back.x)
+
+[State 20,3]
+type=ChangeAnim
+triggerall=vel x>0
+trigger1=(Anim!=20&&Anim!=5&&Anim!=10020&&Anim!=10005)
+trigger2=(Anim=5||anim=10005)&&!AnimTime
+value=20+Var(51)
+
+[State 20,4]
+type=ChangeAnim
+triggerall=vel x<0
+trigger1=(Anim!=21&&Anim!=5&&Anim!=10021&&Anim!=10005)
+trigger2=(Anim=5||anim=10005)&&!AnimTime
+value=21+Var(51)
+
+[State 0,EnvShake]
+type=EnvShake
+TriggerALL=Time>=5
+trigger1=Vel X>=0
+trigger1=AnimElemTime(1)=1||AnimElemTime(4)=0
+trigger2=Vel X<0
+trigger2=AnimElemTime(1)=1||AnimElemTime(4)=0
+time=5
+ampl=-3
+
+[State 0,Explod]
+type=Explod
+TriggerALL=Time>=5
+trigger1=Vel X>=0
+trigger1=AnimElemTime(1)=1||AnimElemTime(4)=0
+trigger2=Vel X<0
+trigger2=AnimElemTime(1)=1||AnimElemTime(4)=0
+anim=7025
+ID=7025
+vel=0,0
+pos=Cond(Vel X>=0,25,-27),0
+scale=0.35,0.35
+facing=Cond(Random<500,1,-1)
+vfacing=1
+postype=p1
+bindtime=2
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=128,256
+removeongethit=0
+ignorehitpause=1
+
+[Statedef 40]
+type=S
+physics=S
+ctrl=0
+sprpriority=1
+FaceP2=1
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=1
+value=40+Var(51)
+elem=1
+Persistent=0
+
+[State 40,1]
+type=VarSet
+trigger1=!Time
+sysvar(1)=0
+
+[State 40,2]
+type=VarSet
+trigger1=Command="holdfwd"
+sysvar(1)=1
+
+[State 40,3]
+type=VarSet
+trigger1=Command="holdback"
+sysvar(1)=-1
+
+[State 40,4]
+type=VelSet
+trigger1=!AnimTime
+x=Cond(sysvar(1)=0,const(velocity.jump.neu.x),Cond(sysvar(1)=1,const(velocity.jump.fwd.x),const(velocity.jump.back.x)))
+y=const(velocity.jump.y)
+
+[State 40,5]
+type=VelSet
+trigger1=!AnimTime
+trigger1=prevstateno=100
+trigger1=sysvar(1)=1
+x=const(velocity.runjump.fwd.x)
+
+[State 0,VelAdd]
+type=VelAdd
+triggerall=prevstateno=60||prevstateno=70
+trigger1=!AnimTime
+x=Cond(vel x>0,2,Cond(Vel X<0,-2,0))
+
+[State 0,VelSet]
+type=VelSet
+triggerall=AILevel
+triggerall=prevstateno=240
+trigger1=!AnimTime
+x=4
+
+[State 40,6]
+type=ChangeState
+trigger1=!AnimTime
+value=50
+ctrl=1
+
+[Statedef 45]
+type=A
+physics=N
+ctrl=0
+velset=0,0
+
+[State 45,1]
+type=ChangeAnim
+trigger1=SelfAnimExist(44)
+value=44+Var(51)
+
+[State 45,2]
+type=ChangeAnim
+trigger1=!SelfAnimExist(44)
+value=41+Var(51)
+
+[State 45,3]
+type=VarSet
+trigger1=!Time
+sysvar(1)=0
+
+[State 45,4]
+type=VarSet
+trigger1=Command="holdfwd"
+sysvar(1)=1
+
+[State 45,5]
+type=VarSet
+trigger1=Command="holdback"
+sysvar(1)=-1
+
+[State 45,6]
+type=VelSet
+trigger1=Time=2
+x=Cond(sysvar(1)=0,const(velocity.airjump.neu.x),Cond(sysvar(1)=1,const(velocity.airjump.fwd.x),const(velocity.airjump.back.x)))
+y=const(velocity.airjump.y)
+
+[State 45,7]
+type=ChangeState
+trigger1=Time=2
+value=50
+ctrl=1
+
+[Statedef 50]
+type=A
+physics=A
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X<2.5
+TriggerALL=Anim=41+Var(51)
+trigger1=Command="holdfwd"
+x=0.25
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X>-2.5
+TriggerALL=Anim=41+Var(51)
+trigger1=Command="holdback"
+x=-0.25
+
+[State 0,AngleDraw]
+type=AngleDraw
+Triggerall=prevstateno=332
+trigger1=TIME=0
+value=0
+
+[State 50,1]
+type=VarSet
+trigger1=!Time
+sysvar(1)=0
+
+[State 0,VelSet]
+type=VelSet
+triggerall=prevstateno=2060||prevstateno=11060||prevstateno=13060
+trigger1=!Time
+x=2
+
+[State 0,VelSet]
+type=VelSet
+triggerall=prevstateno=2070||prevstateno=11070||prevstateno=13070
+trigger1=!Time
+x=-2
+
+[State 50,2]
+type=ChangeAnim
+trigger1=!Time
+value=Cond((vel x)=0,41,Cond((vel x)>0,42,43))+Var(51)
+
+[State 0,Explod]
+type=Explod
+TriggerALL=PrevStateNo=45
+trigger1=AnimElem=1
+anim=9999
+ID=45
+pos=0,0
+scale=1,1
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-1
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=0
+pausemovetime=0
+PERSISTENT=0
+
+[State 0,Explod]
+type=Explod
+trigger1=Pos Y=0
+trigger1=!Time
+anim=Cond((Vel X)=0,7025,7026)
+ID=7025
+vel=0,0
+pos=0,-2
+scale=Cond((Vel X)=0,.5,.65),Cond((Vel X)=0,.5,.65)
+facing=Cond((Vel X)>=0,1,-1)
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=200,256
+supermovetime=99999
+pausemovetime=99999
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,Explod]
+type=Explod
+TriggerALL=PrevStateNo=[0,59]
+trigger1=!Time
+anim=50
+ID=50
+pos=0,-25
+vel=0,0
+scale=0.5*1.25,0.325
+facing=1
+vfacing=1
+postype=p1
+bindtime=2
+removetime=-2
+sprpriority=0
+ontop=0
+ownpal=1
+trans=Sub
+removeongethit=1
+ignorehitpause=1
+persistent=0
+Angle=Cond(Vel X>0,-25,Cond(Vel X<0,25,0))
+
+[State 0,Explod]
+type=Explod
+TriggerALL=PrevStateNo=45
+trigger1=AnimElem=1
+anim=51
+ID=51
+pos=0,-10
+scale=0.135,0.135*0.2
+postype=p1
+facing=1
+vfacing=1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+RemapPal=7013,1
+
+[State 50,3]
+type=ChangeAnim
+trigger1=Vel y>-2
+value=44+Var(51)
+persistent=0
+
+[State 50]
+type=ChangeAnim
+trigger1=PrevStateNo=[110,115]
+value=44+Var(51)
+elem=3
+persistent=0
+
+[Statedef 51]
+type=A
+physics=A
+
+[State 51,1]
+type=Null
+trigger1=1
+
+[Statedef 52]
+type=S
+physics=S
+ctrl=0
+anim=48+Var(51)
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 0,AngleDraw]
+type=AngleDraw
+trigger1=!Time
+scale=1,1
+value=0
+ignorehitpause=1
+PERSISTENT=0
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=!Time
+time=8
+ampl=5
+
+[State 52,1]
+type=VelSet
+trigger1=!Time
+y=0
+
+[State 52,2]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 52,3]
+type=CtrlSet
+trigger1=Time=3
+trigger2=PrevStateNo=63
+value=1
+
+[State 0,Explod]
+type=Explod
+TriggerALL=Time>=2
+trigger1=Time%30=0
+anim=7028
+ID=7028
+vel=0,0
+pos=Cond(Vel X>=0,25,-27),0
+scale=0.25,0.25
+facing=Cond(Random<500,1,-1)
+vfacing=1
+postype=p1
+bindtime=2
+removetime=-2
+sprpriority=4
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=150,256
+removeongethit=0
+ignorehitpause=1
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time
+anim=7021
+ID=7021
+pos=0,1
+postype=p1
+facing=1
+vfacing=1
+bindtime=1
+removetime=-2
+scale=0.225,0.225*0.2
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+
+[State 0,Explod]
+Type=Explod
+trigger1=!Time
+anim=525
+ID=525
+pos=0,3
+scale=0.45,0.45
+Vel=0,0
+facing=1
+vfacing=1
+posType=p1
+bindtime=0
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=1
+ignoreHitpause=1
+persistent=0
+Remappal=7032,1
+Trans=Addalpha
+alpha=175,256
+
+[State 0,Helper]
+type=Helper
+trigger1=!Time
+helpertype=normal
+ID=53
+name="53"
+stateno=53
+postype=p1
+pos=0,3
+facing=1
+keyctrl=0
+ownpal=1
+size.xscale=1
+size.yscale=1
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+Persistent=0
+
+[State 52,4]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+ctrl=1
+
+[StateDef 53]
+Type=A
+MoveType=I
+Physics=N
+Anim=9999
+
+[State 0,VarSet]
+type=VarSet
+trigger1=Time%2=0
+Fv=0
+value=0.04+(0.005*(Random%15))
+ignorehitpause=1
+
+[State 0,VarSet]
+type=VarSet
+trigger1=Time%2=0
+v=0
+value=Random%360
+ignorehitpause=1
+
+[State 0,Explod]
+type=Explod
+trigger1=Time%1=0
+anim=955+Random%4
+ID=950
+pos=-30+Random%61,0
+scale=FVar(0),FVar(0)
+Vel=(0+0.5*(Random%4)),(-2-(0.25*(Random%20)))
+Accel=0,0.4
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+Angle=Var(0)
+RemapPal=7037,2
+
+[State 0,DestroySelf]
+Type=DestroySelf
+Trigger1=Time>=5
+
+[Statedef 60]
+type=S
+movetype=I
+physics=N
+juggle=1
+velset=0,0
+ctrl=0
+anim=100+Var(51)
+sprpriority=2
+
+[State 0,VelSet]
+type=VelSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=AnimElemTime(5)=2||AnimElemTime(8)=2
+time=6
+ampl=-3
+freq=15
+ignorehitpause=1
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+Trigger1=PrevStateNo=62||PrevStateNo=72
+value=100+Var(51)
+elem=3
+ignorehitpause=1
+persistent=0
+
+[State 0]
+Type=PalFX
+Trigger1=AnimElemTime(3)=0
+Time=20
+Add=64,0,128
+SinAdd=-64,-0,-128,60
+IgnoreHitPause=1
+
+[State 0,VarSet]
+type=VarSet
+trigger1=!Time
+v=1
+value=0+Random%2
+
+[State 0,PlaySnd]
+type=PlaySnd
+TriggerALL=Random<500
+trigger1=Time=7
+value=S0,1
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Random<500
+trigger1=Time=7
+value=S0,1
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,16
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,13
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,12
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Var(1)=1
+trigger1=Time=7
+value=S0,18
+volumescale=100
+ignorehitpause=1
+Persistent=0
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Var(1)=1
+trigger1=Time=7
+value=S0,18
+volumescale=100
+ignorehitpause=1
+Persistent=0
+
+[State 0,1]
+type=PalFX
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+Time=15
+Add=128,128,128
+SinAdd=-128,-128,-128,60
+
+[State 0,PowerAdd]
+type=PowerAdd
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+value=-1000
+ignorehitpause=0
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=AnimElem=3
+time=5
+ampl=-5
+freq=25
+PERSISTENT=0
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElem=3
+x=2
+y=0
+PERSISTENT=0
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X<=6
+TriggerALL=Time=[7,37]
+trigger1=1
+x=0.25
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X<=25
+TriggerALL=Time>=37
+trigger1=1
+x=0.125
+
+[State 0,Helper]
+type=Helper
+trigger1=Time>=7
+Trigger1=Time%5=2
+helpertype=normal
+ID=001
+name="515"
+stateno=515
+pos=-1,0
+postype=p1
+facing=1
+ownpal=1
+keyctrl=0
+size.xscale=1
+size.yscale=1
+IgnoreHitPause=1
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElemTime(3)=0
+anim=7031
+ID=7031
+vel=-0.5,0
+pos=-5,2
+scale=0.75,0.75
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=175,256
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%4=0
+anim=7030
+ID=7030
+pos=15,2
+postype=p1
+facing=1
+vfacing=1
+scale=0.2*1.5,0.25*1.5
+bindtime=0
+removetime=-2
+ontop=0
+ownpal=1
+sprpriority=3
+vel=-1.25,0
+ignorehitpause=1
+removeongethit=0
+trans=AddAlpha
+Alpha=150,256
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%4=0
+anim=118
+ID=118
+pos=0,-10-Random%61
+scale=0.25,0.25
+vel=-0.5,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=99999
+pausemovetime=99999
+RemapPal=7005,22
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%5=0
+anim=118
+ID=118
+pos=0,-10-Random%61
+scale=0.25*0.75,0.25*0.75
+vel=-0.5,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=99999
+pausemovetime=99999
+Trans=SUB
+RemapPal=7005,21
+
+[State 0,Explod]
+Type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=565
+ID=565
+pos=25,-40
+scale=(1*0.25)*1.25,(1*0.25)*1.25
+facing=1
+vfacing=1
+posType=p1
+bindtime=5
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=0
+ignoreHitpause=1
+persistent=0
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=116
+ID=001
+vel=1,0
+pos=-25,-40
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1*0.75,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=90
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=116
+ID=001
+vel=1,0
+pos=-25,-40
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1,0.4
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+Angle=90
+RemapPal=7020,15
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=10
+trigger1=!AILevel&&Command="a"
+value=240
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=10
+trigger1=!AILevel&&Command="b"
+value=335
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=10
+trigger1=!AILevel&&Command="c"
+value=435
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=7
+TriggerALL=Power!=PowerMax
+trigger1=!AILevel&&Command="s"
+value=500
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel
+TriggerALL=Time>=10
+trigger1=Command="holdback"
+value=62
+
+[State 0,JUMP]
+type=ChangeState
+TriggerALL=Time>=7
+trigger1=!AILevel&&Command="up"
+value=40
+
+[State 0,End]
+type=ChangeState
+TriggerALL=Time>=15
+trigger1=!AILevel&&Command!="holdfwd"
+trigger2=AILevel&&time=100+random%200
+trigger3=AILevel&&p2bodydist x<50
+value=61
+
+[State 0,End]
+type=ChangeState
+TriggerALL=Time=5&&PrevStateNo!=62&&PrevStateNo!=72
+trigger1=!AILevel&&Command!="holdfwd"
+value=63
+
+[Statedef 61]
+type=S
+movetype=I
+physics=S
+juggle=1
+velset=3,0
+ctrl=0
+sprpriority=2
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=!Time
+value=101+Var(51)
+elem=1
+
+[State 0,CtrlSet]
+type=CtrlSet
+trigger1=time=9
+value=1
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel
+TriggerALL=Time>=10
+TriggerALL=P2Dist X<-50
+trigger1=Command="back"
+value=62
+
+[State 0,JUMP]
+type=ChangeState
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="up"
+value=40
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+ctrl=1
+
+[Statedef 62]
+type=S
+movetype=I
+physics=N
+juggle=1
+ctrl=0
+anim=106+Var(51)
+sprpriority=2
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(1)=0
+x=2.5
+
+[State 0,JUMP]
+type=ChangeState
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="up"
+value=40
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel&&Time<5&&PrevStateNo=60
+trigger1=Command!="back"&&Command!="holdback"
+value=73
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+ctrl=0
+value=70
+
+[Statedef 63]
+type=A
+movetype=I
+physics=N
+juggle=1
+velset=0,0
+ctrl=0
+anim=104+Var(51)
+sprpriority=2
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,VarSet]
+type=VarSet
+trigger1=!Time
+v=1
+value=0+Random%2
+
+[State 0,PlayerPush]
+type=PlayerPush
+trigger1=1
+value=0
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Time=4
+trigger1=Random<500
+value=S0,1
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Time=4
+trigger1=Random<500
+value=S0,1
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=3
+value=S60,10
+volumescale=75
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=3
+value=S60,13
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Var(1)=1
+trigger1=Time=4
+value=S0,18
+volumescale=100
+ignorehitpause=1
+Persistent=0
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=Var(1)=1
+trigger1=Time=4
+value=S0,18
+volumescale=100
+ignorehitpause=1
+Persistent=0
+
+[State 0,StateTypeSet]
+type=StateTypeSet
+trigger1=!Time
+StateType=A
+ignorehitpause=1
+persistent=0
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=!Time
+time=5
+ampl=-5
+freq=25
+PERSISTENT=0
+
+[State 110,VelSet]
+type=VelSet
+trigger1=!Time
+x=6.875
+y=-2.5
+
+[State 110,VelAdd]
+type=VelAdd
+trigger1=1
+x=-0.09765625
+y=0.29296875
+
+[State 110,End]
+type=ChangeState
+trigger1=Time>=5
+trigger1=pos y>-vel y
+value=52
+
+[State 0,AfterImage]
+type=AfterImage
+Trigger1=Time%5=0
+Time=5
+Length=6
+PalBright=5,5,5
+PalContrast=60,60,60
+PalMul=.85,.85,.90
+TimeGap=1
+FrameGap=1
+Trans=add1
+ignorehitpause=1
+Persistent=5
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time
+anim=7031
+ID=7031
+vel=-0.5,0
+pos=-5,2
+scale=0.75,0.75
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=175,256
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time
+anim=116
+ID=001
+vel=1,-0.25
+pos=-15,-32
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1*0.75,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=80
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time
+anim=116
+ID=001
+vel=1,-0.25
+pos=-15,-32
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1,0.4
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+Angle=80
+RemapPal=7020,15
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=3
+trigger1=!AILevel&&Command="a"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=245
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="holddown"&&Command="b"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=360
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=3
+trigger1=!AILevel&&Command="b"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,50]
+trigger2=P2BodyDist Y=[-40,30]
+value=345
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=3
+trigger1=!AILevel&&Command="holddown"&&Command="c"
+trigger2=RoundState=2&&AILevel&&Random<(AILevel * 100)
+trigger2=P2BodyDist X=[0,75]
+trigger2=P2BodyDist Y=[-75,45]
+value=460
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=Time>=3
+trigger1=!AILevel&&Command="c"
+trigger2=RoundState=2&&AILevel&&Random<(AILevel * 100)
+trigger2=P2BodyDist X=[0,75]
+trigger2=P2BodyDist Y=[-75,45]
+value=445
+
+[Statedef 70]
+type=S
+movetype=I
+physics=N
+juggle=1
+velset=0,0
+ctrl=0
+anim=102+Var(51)
+sprpriority=2
+
+[State 0,VelSet]
+type=VelSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+Trigger1=PrevStateNo=62||PrevStateNo=72
+value=102+Var(51)
+elem=3
+ignorehitpause=1
+persistent=0
+
+[State 0]
+Type=PalFX
+Trigger1=AnimElemTime(3)=0
+Time=20
+Add=64,0,128
+SinAdd=-64,-0,-128,60
+IgnoreHitPause=1
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=AnimElemTime(5)=2||AnimElemTime(8)=2
+time=6
+ampl=-3
+freq=15
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,16
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,13
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Time=7
+value=S60,12
+volumescale=50
+
+[State 5210,1]
+type=PalFX
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+time=5
+add=128,128,128
+
+[State 0,PowerAdd]
+type=PowerAdd
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+value=-750
+ignorehitpause=0
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=AnimElem=3
+time=5
+ampl=-5
+freq=25
+PERSISTENT=0
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElem=3
+x=-2
+y=0
+PERSISTENT=0
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X>=-6
+TriggerALL=Time=[7,37]
+trigger1=1
+x=-0.25
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X>=-25
+TriggerALL=Time>=37
+trigger1=1
+x=-0.125
+
+[State 0,Helper]
+type=Helper
+trigger1=Time>=6
+Trigger1=Time%5=1
+helpertype=normal
+ID=001
+name="515"
+stateno=515
+pos=-1,0
+postype=p1
+facing=1
+ownpal=1
+keyctrl=0
+size.xscale=1
+size.yscale=1
+IgnoreHitPause=1
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElemTime(3)=0
+anim=7031
+ID=7031
+vel=0.5,0
+pos=5,2
+scale=0.75,0.75
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=175,256
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%4=0
+anim=7030
+ID=7030
+pos=-15,2
+postype=p1
+facing=-1
+vfacing=1
+scale=0.2*1.5,0.25*1.5
+bindtime=0
+removetime=-2
+ontop=0
+ownpal=1
+sprpriority=3
+vel=1.25,0
+ignorehitpause=1
+removeongethit=0
+trans=AddAlpha
+Alpha=150,256
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%4=0
+anim=118
+ID=118
+pos=0,-10-Random%61
+scale=0.25,0.25
+vel=0.5,0
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=99999
+pausemovetime=99999
+RemapPal=7005,22
+
+[State 0,Explod]
+type=Explod
+TriggerALL=AnimElemTime(3)>=0
+trigger1=Time%5=0
+anim=118
+ID=118
+pos=0,-10-Random%61
+scale=0.25*0.75,0.25*0.75
+vel=0.5,0
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=99999
+pausemovetime=99999
+Trans=SUB
+RemapPal=7005,21
+
+[State 0,Explod]
+Type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=565
+ID=565
+pos=-25,-40
+scale=(1*0.25)*1.25,(1*0.25)*1.25
+facing=-1
+vfacing=1
+posType=p1
+bindtime=5
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=0
+ignoreHitpause=1
+persistent=0
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=116
+ID=001
+vel=-1,0
+pos=25,-40
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1*0.75,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=90
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(3)=0
+anim=116
+ID=001
+vel=-1,0
+pos=25,-40
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1,0.4
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+Angle=90
+RemapPal=7020,15
+
+[State 0,JUMP]
+type=ChangeState
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="up"
+value=40
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel
+TriggerALL=Time>=10
+trigger1=Command="fwd"
+value=72
+
+[State 0,End]
+type=ChangeState
+TriggerALL=Time>=12
+trigger1=!AILevel&&Command!="holdback"
+trigger2=AILevel&&time=100+random%200
+trigger3=AILevel&&p2bodydist x<50
+value=71
+
+[State 0,End]
+type=ChangeState
+TriggerALL=Time=5&&PrevStateNo!=62&&PrevStateNo!=72
+trigger1=!AILevel&&Command!="holdback"
+value=73
+
+[Statedef 71]
+type=S
+movetype=I
+physics=S
+juggle=1
+velset=-3,0
+ctrl=0
+sprpriority=2
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=!Time
+value=103+Var(51)
+elem=1
+
+[State 0,Turn]
+type=Turn
+trigger1=AnimElem=2&&P2Dist X<0
+ignorehitpause=1
+persistent=0
+
+[State 0,CtrlSet]
+type=CtrlSet
+trigger1=time=9
+value=1
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel
+TriggerALL=Time<=5
+TriggerALL=P2Dist X<-50
+trigger1=Command="back"
+value=62
+
+[State 0,ChangeState]
+type=ChangeState
+trigger1=!AILevel&&Command="FF"
+value=60
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+ctrl=1
+
+[Statedef 72]
+type=S
+movetype=I
+physics=N
+juggle=1
+ctrl=0
+anim=107+Var(51)
+sprpriority=2
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(1)=0
+x=-2.5
+
+[State 0,JUMP]
+type=ChangeState
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="up"
+value=40
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=!AILevel&&Time<5&&PrevStateNo=70
+trigger1=Command!="fwd"&&Command!="holdfwd"
+value=63
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+ctrl=0
+value=60
+
+[Statedef 73]
+type=S
+movetype=I
+physics=S
+juggle=1
+velset=0,0
+ctrl=0
+anim=105+Var(51)
+sprpriority=2
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+Trigger1=PrevStateNo=[70,71]
+value=105+Var(51)
+elem=3
+ignorehitpause=1
+persistent=0
+
+[State 0,VelSet]
+type=VelSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Anim=105&&AnimElem=3
+value=S60,10
+volumescale=75
+Persistent=0
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=Anim=105&&AnimElem=3
+value=S60,13
+volumescale=50
+Persistent=0
+
+[State 0,StateTypeSet]
+type=StateTypeSet
+trigger1=AnimElem=3
+StateType=A
+movetype=I
+physics=A
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElem=3
+x=-5
+y=-5.5
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=AnimElemTime(3)=0
+time=6
+ampl=-6
+freq=30
+ignorehitpause=1
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElem=3
+anim=116
+ID=001
+vel=-0.75,-0.25
+pos=10,-35
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=0.9*0.75,0.3*1
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=50
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElem=3
+anim=116
+ID=001
+vel=-0.75,-0.25
+pos=10,-35
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=0.9,0.3
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+RemapPal=7020,15
+Angle=50
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=3
+anim=7031
+ID=7031
+vel=0.5,0
+pos=10,2
+scale=0.75,0.75
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=150,256
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="holdfwd"&&Command="a"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=265
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="a"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=245
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="holddown"&&Command="b"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=360
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="holdfwd"&&Command="b"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,35]
+trigger2=P2BodyDist Y=[-45,0]
+value=365
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="b"
+trigger2=AILevel>0&&RoundState=2&&Random<(AILevel*100)
+trigger2=P2BodyDist X=[0,50]
+trigger2=P2BodyDist Y=[-40,30]
+value=345
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="holddown"&&Command="c"
+trigger2=RoundState=2&&AILevel&&Random<(AILevel * 100)
+trigger2=P2BodyDist X=[0,75]
+trigger2=P2BodyDist Y=[-75,45]
+value=460
+
+[State 0,ChangeState]
+type=ChangeState
+TriggerALL=AnimElemTime(3)>=0
+trigger1=!AILevel&&Command="c"
+trigger2=RoundState=2&&AILevel&&Random<(AILevel * 100)
+trigger2=P2BodyDist X=[0,75]
+trigger2=P2BodyDist Y=[-75,45]
+value=445
+
+[State 0,ChangeState]
+type=ChangeState
+Triggerall=Time>=6
+Triggerall=Pos Y<=-5
+Triggerall=StateType=A
+trigger1=!AiLevel&&Command="FF"
+value=110
+
+[State 0,ChangeState]
+type=ChangeState
+Triggerall=Time>=6
+Triggerall=Pos Y<=-5
+Triggerall=StateType=A
+trigger1=!AiLevel&&Command="BB"
+value=115
+
+[Statedef 75]
+type=A
+movetype=I
+physics=N
+juggle=0
+velset=0,0
+anim=75+Var(51)
+sprpriority=2
+ctrl=1
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElem=1
+y=-7.5
+
+[State 0,Veladd]
+type=Veladd
+trigger1=Time>10
+y=0.5
+x=0
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=1
+time=10
+ampl=-5
+freq=25
+ignorehitpause=1
+Persistent=0
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=AnimElem=1
+value=S40,1
+volumescale=75
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=AnimElem=1
+value=S60,13
+volumescale=40
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=AnimElem=1
+value=S60,14
+volumescale=20
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=AnimElem=1
+value=S60,17
+volumescale=55
+
+[State 0,Explod]
+Type=Explod
+Trigger1=AnimElemTime(1)=0
+anim=565
+ID=565
+pos=0,-60
+scale=(1*0.25)*1.25,(1*0.25)*1.25
+facing=1
+vfacing=1
+posType=p1
+bindtime=5
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=0
+ignoreHitpause=1
+persistent=0
+supermovetime=99999
+pausemovetime=99999
+Angle=90
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+trigger2=Time=10
+anim=116
+ID=001
+vel=0,-1
+pos=-2,-5
+postype=p1
+facing=1
+vfacing=1
+bindtime=2
+removetime=-2
+scale=0.45,0.25
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=Cond(Time>=10,Cond(Vel X>0,-20,Cond(Vel X<0,20,0)),0)
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+trigger2=Time=10
+anim=116
+ID=001
+vel=0,-1
+pos=-2,-5
+postype=p1
+facing=1
+vfacing=1
+bindtime=2
+removetime=-2
+scale=0.45*0.75,0.25
+sprpriority=-1
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+RemapPal=7020,15
+Angle=Cond(Time>=10,Cond(Vel X>0,-20,Cond(Vel X<0,20,0)),0)
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+trigger2=Time=10
+anim=116
+ID=001
+vel=0,-1
+pos=-2,-5
+postype=p1
+facing=1
+vfacing=1
+bindtime=2
+removetime=-2
+scale=0.45*1.25,0.25
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+RemapPal=7020,15
+Angle=Cond(Time>=10,Cond(Vel X>0,-20,Cond(Vel X<0,20,0)),0)
+
+[State 0,Explod]
+type=Explod
+trigger1=Time<=25
+Trigger1=Time%5=0
+anim=77+Var(51)
+ID=77
+pos=0,0
+vel=0,-1
+postype=p1
+facing=1
+vfacing=1
+bindtime=0
+removetime=-2
+scale=1,1
+sprpriority=1
+ontop=0
+ownpal=1
+ignorehitpause=1
+Remappal=10,100
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=7025
+ID=7025
+vel=0,0
+pos=0,-2
+scale=0.75,0.75
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=175,256
+supermovetime=99999
+pausemovetime=99999
+removeongethit=0
+ignorehitpause=1
+persistent=0
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=7031
+ID=7031
+vel=0.5,0
+pos=20,2
+scale=0.75,0.75
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+persistent=0
+Trans=AddAlpha
+Alpha=256,256
+RemapPal=7026,1
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=7031
+ID=7031
+vel=0.5,0
+pos=20,2
+scale=0.75,0.75
+facing=-1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+persistent=0
+Trans=Sub
+RemapPal=7026,4
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=7031
+ID=7031
+vel=-0.5,0
+pos=-20,2
+scale=0.75,0.75
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+persistent=0
+Trans=AddAlpha
+Alpha=256,256
+RemapPal=7026,1
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=7031
+ID=7031
+vel=-0.5,0
+pos=-20,2
+scale=0.75,0.75
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=0
+ignorehitpause=1
+persistent=0
+Trans=Sub
+RemapPal=7026,4
+
+[State 0,Explod]
+type=Explod
+trigger1=Time<20
+trigger1=Time%5=0
+anim=7027
+ID=7027
+pos=Cond(Vel X=0,0,Cond(Vel X>0,10,-10)),Cond(Vel X=0,-50,-55)
+vel=0,0
+postype=p1
+facing=1
+vfacing=1
+bindtime=0
+removetime=-2
+scale=0.4,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+angle=Cond(Vel X=0,90,Cond(Vel X>0,75,105))
+
+[State 0,Explod]
+type=Explod
+trigger1=AnimElem=1
+anim=522
+ID=522
+pos=0,3
+postype=p1
+facing=1
+vfacing=1
+bindtime=0
+removetime=-2
+scale=0.5,0.5
+vel=0,0
+sprpriority=3
+ontop=1
+ownpal=1
+removeongethit=1
+
+[State 0,VelSet]
+type=VelSet
+trigger1=Command="holdfwd"
+x=3
+
+[State 0,VelSet]
+type=VelSet
+trigger1=Command="holdback"
+x=-3
+
+[State 0,End]
+type=ChangeState
+triggerall=Time>=5
+trigger1=pos y>=-1
+value=52
+
+[Statedef 80]
+type=A
+movetype=I
+physics=N
+ctrl=0
+
+[State 0,CtrlSet]
+type=CtrlSet
+trigger1=Time>=5
+value=1
+ignorehitpause=1
+persistent=0
+
+[State 100,PalFX]
+Type=PalFX
+Trigger1=!Time
+Time=15
+Add=256,256,256
+SinAdd=-256,-256,-256,60
+IgnoreHitPause=1
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=!Time
+value=42+VAR(51)
+elem=1
+ignorehitpause=1
+
+[State 0,SprPriority]
+type=SprPriority
+trigger1=!Time
+value=3
+ignorehitpause=1
+
+[State 0,VelSet]
+type=VelSet
+trigger1=!Time
+y=-2.5
+ignorehitpause=1
+
+[State 0,VelAdd]
+type=VelAdd
+trigger1=(P2Dist X>25)&&(Vel X<5)
+x=Cond(P2Dist X<50,0.25,0.5)
+
+[State 0,VelAdd]
+type=VelAdd
+trigger1=P2Dist Y<-(EnemyNear,Const(Size.Mid.Pos.Y)-0)&&(Vel Y>-5)
+y=-0.25
+
+[State 0,VelAdd]
+type=VelAdd
+trigger1=P2Dist Y>-(EnemyNear,Const(Size.Mid.Pos.Y)-0)&&(Vel Y<1.5)
+y=0.25
+
+[State 0,Helper]
+type=Helper
+Trigger1=Time%5=0
+helpertype=normal
+ID=515
+name="515"
+stateno=515
+pos=-1,0
+postype=p1
+facing=1
+ownpal=1
+keyctrl=0
+size.xscale=1
+size.yscale=1
+IgnoreHitPause=1
+SuperMoveTime=99999
+PauseMoveTime=99999
+
+[State 0,End]
+type=ChangeState
+trigger1=Time>=20
+value=50
+ctrl=1
+
+[Statedef 110]
+type=A
+movetype=I
+physics=N
+juggle=1
+ctrl=0
+anim=110+Var(51)
+sprpriority=2
+
+[State 0,1]
+type=PalFX
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+Time=15
+Add=128,128,128
+SinAdd=-128,-128,-128,60
+
+[State 0,PowerAdd]
+type=PowerAdd
+TriggerALL=!Time
+Trigger1=PrevStateNo=[200,290]
+Trigger2=PrevStateNo=[300,390]
+Trigger3=PrevStateNo=[400,490]
+value=-1000
+ignorehitpause=0
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time&&!NumExplod(110)
+anim=9999
+ID=110
+pos=0,0
+scale=0,0
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=-1
+removetime=-1
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,16
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,13
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,12
+volumescale=50
+
+[State 0,PosAdd]
+type=PosAdd
+TriggerAll=PrevStateNo=[110,115]
+trigger1=AnimElem=1
+y=5
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(2)=0
+x=12
+y=0
+ignorehitpause=1
+Persistent=0
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X>8
+trigger1=AnimElemTime(2)>=0
+trigger1=AnimElemTime(6)<0
+x=-1
+y=0
+ignorehitpause=1
+
+[State 0,StateTypeSet]
+type=StateTypeSet
+trigger1=Animelem=6
+StateType=A
+movetype=I
+physics=A
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(6)=0
+x=3.5
+y=0
+ignorehitpause=1
+Persistent=0
+
+[State 0,EnvShake]
+type=EnvShake
+Trigger1=AnimElem=2
+time=5
+ampl=-5
+freq=20
+
+[State 0,Explod]
+Type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=565
+ID=565
+pos=35,-45
+scale=(1*0.25)*1.25,(1*0.25)*1.25
+facing=1
+vfacing=1
+posType=p1
+bindtime=5
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=0
+ignoreHitpause=1
+persistent=0
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=116
+ID=001
+vel=1,0
+pos=-25,-40
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1*0.75,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=90
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=116
+ID=001
+vel=1,0
+pos=-25,-40
+postype=p1
+facing=-1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1,0.4
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+Angle=90
+RemapPal=7020,15
+
+[State 0,Chain]
+type=ChangeState
+TriggerALL=PrevStateNo!=70
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="FF"
+value=110
+
+[State 0,Chain]
+type=ChangeState
+TriggerALL=PrevStateNo!=70
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="BB"
+value=115
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+value=50
+ctrl=1
+
+[Statedef 115]
+type=A
+movetype=I
+physics=N
+juggle=1
+velset=0,0
+ctrl=0
+anim=115+Var(51)
+sprpriority=2
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,16
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,13
+volumescale=50
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=AnimElem=2
+value=S60,12
+volumescale=50
+
+[State 0,PosAdd]
+type=PosAdd
+TriggerAll=PrevStateNo=[110,115]
+trigger1=AnimElem=1
+y=5
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(2)=0
+x=-12
+y=0
+ignorehitpause=1
+Persistent=0
+
+[State 0,VelAdd]
+type=VelAdd
+TriggerALL=Vel X<-8
+trigger1=AnimElemTime(2)>=0
+trigger1=AnimElemTime(6)<0
+x=1
+y=0
+ignorehitpause=1
+
+[State 0,StateTypeSet]
+type=StateTypeSet
+trigger1=Animelem=6
+StateType=A
+movetype=I
+physics=A
+
+[State 0,VelSet]
+type=VelSet
+trigger1=AnimElemTime(6)=0
+x=-3.5
+y=0
+ignorehitpause=1
+Persistent=0
+
+[State 0,EnvShake]
+type=EnvShake
+Trigger1=AnimElem=2
+time=5
+ampl=-5
+freq=20
+
+[State 0,Explod]
+Type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=565
+ID=565
+pos=-35,-45
+scale=(1*0.25)*1.25,(1*0.25)*1.25
+facing=-1
+vfacing=1
+posType=p1
+bindtime=5
+removetime=-2
+sprpriority=5
+ontop=0
+ownpal=1
+removeongetHit=0
+ignoreHitpause=1
+persistent=0
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=116
+ID=001
+vel=-1,0
+pos=25,-40
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1*0.75,0.4
+sprpriority=4
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Sub
+Angle=90
+
+[State 0,Explod]
+type=Explod
+Trigger1=AnimElemTime(2)=0
+anim=116
+ID=001
+vel=-1,0
+pos=25,-40
+postype=p1
+facing=1
+vfacing=1
+bindtime=3
+removetime=-2
+scale=1,0.4
+sprpriority=2
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+Trans=Add
+Angle=90
+RemapPal=7020,15
+
+[State 0,Chain]
+type=ChangeState
+TriggerALL=PrevStateNo!=70
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="FF"
+value=110
+
+[State 0,Chain]
+type=ChangeState
+TriggerALL=PrevStateNo!=70
+TriggerALL=Time>=5
+trigger1=!AILevel&&Command="BB"
+value=115
+
+[State 0,End]
+type=ChangeState
+trigger1=!AnimTime
+value=50
+ctrl=1
+
+[Statedef 120]
+type=U
+physics=U
+
+[State 120]
+Type=CtrlSet
+Trigger1=AILevel
+value=0
+
+[State 120,1]
+type=ChangeAnim
+trigger1=!Time
+value=120+(statetype=C)+(statetype=A)*2
+
+[State 120,2]
+type=StateTypeSet
+trigger1=!Time&&statetype=S
+physics=S
+
+[State 120,3]
+type=StateTypeSet
+trigger1=!Time&&statetype=C
+physics=C
+
+[State 120,4]
+type=StateTypeSet
+trigger1=!Time&&statetype=A
+physics=A
+
+[State 120,Hi to Lo]
+type=StateTypeSet
+triggerall=statetype=S
+trigger1=!AILevel
+trigger1=Command="holddown"
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+statetype=C
+physics=C
+
+[State 120,Lo to Hi]
+type=StateTypeSet
+triggerall=statetype=C
+trigger1=!AILevel
+trigger1=Command!="holddown"
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+statetype=S
+physics=S
+
+[State 120,5]
+type=ChangeState
+trigger1=!AnimTime
+value=130+(statetype=C)+(statetype=A)*2
+
+[State 120,Stop Guarding]
+type=ChangeState
+trigger1=Command!="holdback"
+trigger1=!AILevel
+trigger2=!inguarddist
+value=140
+
+[Statedef 130]
+type=S
+physics=S
+FaceP2=1
+
+[State 120]
+Type=CtrlSet
+Trigger1=AILevel
+value=0
+
+[State 130,1]
+type=ChangeAnim
+trigger1=Anim!=130
+value=130
+
+[State 130,Hi to Lo]
+type=ChangeState
+trigger1=Command="holddown"
+trigger1=!AILevel
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+value=131
+
+[State 130,Stop Guarding]
+type=ChangeState
+trigger1=!AILevel
+trigger1=Command!="holdback"
+trigger2=!inguarddist
+value=140
+
+[Statedef 131]
+type=C
+physics=C
+FaceP2=1
+
+[State 120]
+Type=CtrlSet
+Trigger1=AILevel
+value=0
+
+[State 131,1]
+type=ChangeAnim
+trigger1=Anim!=131
+value=131
+
+[State 131,Lo to Hi]
+type=ChangeState
+trigger1=Command!="holddown"
+trigger1=!AILevel
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+value=130
+
+[State 131,Stop Guarding]
+type=ChangeState
+trigger1=!AILevel
+trigger1=Command!="holdback"
+trigger2=!inguarddist
+value=140
+
+[Statedef 132]
+type=A
+physics=N
+FaceP2=1
+
+[State 120]
+Type=CtrlSet
+Trigger1=AILevel
+value=0
+
+[State 132,1]
+type=ChangeAnim
+trigger1=Anim!=132
+value=132
+
+[State 132,2]
+type=VelAdd
+trigger1=1
+y=Const(movement.yaccel)
+
+[State 132,3]
+type=VarSet
+trigger1=1
+sysvar(0)=(pos y>=0)&&(vel y>0)
+
+[State 132,4]
+type=VelSet
+trigger1=sysvar(0)
+y=0
+
+[State 132,5]
+type=PosSet
+trigger1=sysvar(0)
+y=0
+
+[State 132,6]
+type=ChangeState
+trigger1=sysvar(0)
+trigger1=Command="holdback"||(AILevel)
+trigger1=inguarddist
+value=130
+
+[State 132,7]
+type=ChangeState
+trigger1=sysvar(0)
+value=52
+
+[State 132,Stop Guarding]
+type=ChangeState
+trigger1=!AILevel
+trigger1=Command!="holdback"
+trigger2=!inguarddist
+value=140
+
+[Statedef 140]
+type=U
+physics=U
+ctrl=1
+
+[State 140,1]
+type=ChangeAnim
+trigger1=!Time
+value=140+Var(51)+(statetype=C)+(statetype=A)*2
+
+[State 140,2]
+type=StateTypeSet
+trigger1=!Time&&statetype=S
+physics=S
+
+[State 140,3]
+type=StateTypeSet
+trigger1=!Time&&statetype=C
+physics=C
+
+[State 140,4]
+type=StateTypeSet
+trigger1=!Time&&statetype=A
+physics=A
+
+[State 140,Hi to Lo]
+type=StateTypeSet
+trigger1=statetype=S&&Command="holddown"
+statetype=C
+physics=C
+
+[State 140,Lo to Hi]
+type=StateTypeSet
+trigger1=statetype=C&&Command!="holddown"
+statetype=S
+physics=S
+
+[Statedef 150]
+type=S
+movetype=H
+physics=N
+velset=0,0
+FaceP2=1
+
+[State 150,1]
+type=ChangeAnim
+trigger1=1
+value=150
+
+[State 150,2]
+type=ChangeState
+trigger1=HitShakeOver
+value=151+2*(StateType=C)
+
+[State 120,Hi to Lo]
+type=StateTypeSet
+triggerall=statetype=S
+trigger1=!AILevel
+trigger1=Command="holddown"
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+statetype=C
+physics=C
+
+[State 120,Lo to Hi]
+type=StateTypeSet
+triggerall=statetype=C
+trigger1=!AILevel
+trigger1=Command!="holddown"
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+statetype=S
+physics=S
+
+[State 150,3]
+type=ForceFeedback
+trigger1=!Time
+waveform=square
+time=3
+
+[Statedef 151]
+type=S
+movetype=H
+physics=S
+anim=150
+
+[State 151,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+
+[State 151,2]
+type=VelSet
+trigger1=Time=GetHitVar(slidetime)
+trigger2=HitOver
+x=0
+
+[State 151,3]
+type=CtrlSet
+trigger1=Time=GetHitVar(ctrltime)
+trigger1=!AILevel
+value=1
+
+[State 120,Hi to Lo]
+type=StateTypeSet
+triggerall=statetype=S
+trigger1=!AILevel
+trigger1=Command="holddown"
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+statetype=C
+physics=C
+
+[State 120,Lo to Hi]
+type=StateTypeSet
+triggerall=statetype=C
+trigger1=!AILevel
+trigger1=Command!="holddown"
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+statetype=S
+physics=S
+
+[State 151,4]
+type=ChangeState
+trigger1=HitOver
+value=130
+ctrl=!var(59)
+
+[Statedef 152]
+type=C
+movetype=H
+physics=N
+velset=0,0
+FaceP2=1
+
+[State 152,1]
+type=ChangeAnim
+trigger1=1
+value=151
+
+[State 152,3]
+type=ChangeState
+trigger1=HitShakeOver
+value=151+2*(StateType=C)
+
+[State 120,Hi to Lo]
+type=StateTypeSet
+triggerall=statetype=S
+trigger1=!AILevel
+trigger1=Command="holddown"
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+statetype=C
+physics=C
+
+[State 120,Lo to Hi]
+type=StateTypeSet
+triggerall=statetype=C
+trigger1=!AILevel
+trigger1=Command!="holddown"
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+statetype=S
+physics=S
+
+[State 152,4]
+type=ForceFeedback
+trigger1=!Time
+waveform=square
+time=4
+
+[Statedef 153]
+type=C
+movetype=H
+physics=C
+anim=151
+
+[State 153,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+
+[State 153,2]
+type=VelSet
+trigger1=Time=GetHitVar(slidetime)
+trigger2=HitOver
+x=0
+
+[State 151,3]
+type=CtrlSet
+trigger1=Time=GetHitVar(ctrltime)
+trigger1=!AILevel
+value=1
+
+[State 120,Hi to Lo]
+type=StateTypeSet
+triggerall=statetype=S
+trigger1=!AILevel
+trigger1=Command="holddown"
+trigger2=AILevel
+trigger2=(abs(P2Dist X)>120)||(P2MoveType=H)||(P2StateType=C)
+trigger2=P2StateType!=A
+trigger2=AILevel>=3
+statetype=C
+physics=C
+
+[State 120,Lo to Hi]
+type=StateTypeSet
+triggerall=statetype=C
+trigger1=!AILevel
+trigger1=Command!="holddown"
+trigger2=AILevel
+trigger2=p2statetype=A
+trigger2=abs(P2BodyDist X)=3
+statetype=S
+physics=S
+
+[State 153,4]
+type=ChangeState
+trigger1=HitOver
+value=131
+ctrl=!var(59)
+
+[Statedef 154]
+type=A
+movetype=H
+physics=N
+velset=0,0
+
+[State 154,1]
+type=ChangeAnim
+trigger1=1
+value=152
+
+[State 154,2]
+type=ChangeState
+trigger1=HitShakeOver
+value=155
+
+[State 154,3]
+type=ForceFeedback
+trigger1=!Time
+waveform=square
+time=4
+
+[Statedef 155]
+type=A
+movetype=H
+physics=N
+anim=152
+
+[State 155,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+y=1
+
+[State 155,2]
+type=VelAdd
+trigger1=1
+y=Const(movement.yaccel)
+
+[State 151,3]
+type=CtrlSet
+trigger1=Time=GetHitVar(ctrltime)
+trigger1=!AILevel
+value=1
+
+[State 155,4]
+type=VarSet
+trigger1=1
+sysvar(0)=(pos y>=0)&&(vel y>0)
+
+[State 155,5]
+type=VelSet
+trigger1=sysvar(0)
+y=0
+
+[State 155,6]
+type=PosSet
+trigger1=sysvar(0)
+y=0
+
+[State 155,6]
+type=ChangeState
+trigger1=sysvar(0)
+trigger1=Command="holdback"||AILevel
+trigger1=inguarddist
+value=130
+
+[State 155,7]
+type=ChangeState
+trigger1=sysvar(0)
+value=52
+
+[Statedef 170]
+type=S
+ctrl=0
+anim=170
+velset=0,0
+
+[State 170,1]
+type=NotHitBy
+trigger1=1
+value=SCA
+time=1
+
+[Statedef 175]
+type=S
+ctrl=0
+velset=0,0
+
+[State 175,1]
+type=ChangeState
+trigger1=!Time
+trigger1=!SelfAnimExist(175)
+value=170
+
+[State 175,2]
+type=ChangeAnim
+trigger1=!Time
+value=175+Var(51)
+
+[State 175,3]
+type=NotHitBy
+trigger1=1
+value=SCA
+time=1
+
+[Statedef 190]
+type=S
+ctrl=0
+velset=0,0
+
+[State 190,1]
+type=ChangeAnim
+trigger1=SelfAnimExist(190)
+value=190+Var(51)
+
+[State 190,2]
+type=ChangeState
+trigger1=!Time
+value=191
+
+[Statedef 191]
+type=S
+ctrl=0
+
+[State 191,1]
+type=ChangeState
+trigger1=!Time
+value=0
+
+[StateDef 999]
+type=S
+movetype=I
+physics=N
+anim=9999
+velset=0,0
+ctrl=0
+poweradd=0
+juggle=0
+sprpriority=0
+
+[State 0,BindToRoot]
+type=BindToRoot
+trigger1=Root,Alive
+time=1
+pos=0,5
+ignorehitpause=1
+
+[State 0,VarRangeSet]
+type=VarRangeSet
+trigger1=(Root,StateNo=0)||(Root,MoveType=H)
+trigger2=(Root,StateNo!=[200,499])&&(Root,StateNo!=[1000,3999])
+value=0
+first=0
+last=59
+ignorehitpause=1
+
+[State 0,DestroySelf]
+type=DestroySelf
+trigger1=RoundState=3
+
+[Statedef 5000]
+type=S
+movetype=H
+physics=N
+velset=0,0
+
+[State 5000,1]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)!=[3,5]
+value=ifelse((GetHitVar(groundtype)=1),5000+Var(51),5010+Var(51))+GetHitVar(animtype)
+
+[State 5000,2]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)=[3,5]
+value=5030+Var(51)
+
+[State 5000,3]
+type=ChangeAnim
+trigger1=!Time
+trigger1=(GetHitVar(animtype)=[4,5])&&(SelfAnimExist(5047+Var(51)+GetHitVar(animtype)))
+value=5047+Var(51)+GetHitVar(animtype)
+
+[State 5000,4]
+type=ChangeAnim
+trigger1=Time>0
+value=anim
+
+[State 5000,5]
+type=StateTypeSet
+trigger1=!Time
+trigger1=GetHitVar(yvel)!=0||GetHitVar(fall)
+trigger2=Pos Y!=0
+StateType=a
+
+[State 5000,6]
+type=ChangeState
+trigger1=HitShakeOver
+trigger1=GetHitVar(yvel)=0&&!GetHitVar(fall)
+value=5001
+
+[State 5000,7]
+type=ChangeState
+trigger1=HitShakeOver
+value=5030
+
+[State 5000,FFB Light]
+type=ForceFeedback
+trigger1=anim=5000+Var(51)
+trigger2=anim=5010+Var(51)
+persistent=0
+time=6
+waveform=square
+
+[State 5000,FFB Medium]
+type=ForceFeedback
+trigger1=anim=5001+Var(51)
+trigger2=anim=5011+Var(51)
+persistent=0
+time=8
+waveform=sinesquare
+ampl=110,-1,-.3
+
+[State 5000,FFB Hard]
+type=ForceFeedback
+trigger1=anim=5012+Var(51)
+trigger2=anim=5002+Var(51)
+trigger3=anim=5030+Var(51)
+persistent=0
+time=15
+waveform=sinesquare
+ampl=140
+
+[Statedef 5001]
+type=S
+movetype=H
+physics=S
+
+[State 5001,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+
+[State 5001,2]
+type=ChangeAnim
+trigger1=!AnimTime
+value=(5005+GetHitVar(animtype)+(GetHitVar(groundtype)=2)*10)+Var(51)
+
+[State 5001,3]
+type=VelMul
+trigger1=Time>=GetHitVar(slidetime)
+x=.6
+
+[State 5001,4]
+type=VelSet
+trigger1=HitOver
+x=0
+
+[State 5001,5]
+type=DefenceMulSet
+trigger1=HitOver
+value=1
+
+[State 5001,6]
+type=ChangeState
+trigger1=HitOver
+value=0
+ctrl=1
+
+[Statedef 5010]
+type=C
+movetype=H
+physics=N
+velset=0,0
+
+[State 5010,1]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)!=[3,5]
+value=(5020+GetHitVar(animtype))+Var(51)
+
+[State 5010,2]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)=[3,5]
+value=5030+Var(51)
+
+[State 5010,3]
+type=ChangeAnim
+trigger1=!Time
+trigger1=(GetHitVar(animtype)=[4,5])&&(SelfAnimExist(5047+GetHitVar(animtype)))
+value=(5047+GetHitVar(animtype))+Var(51)
+
+[State 5010,4]
+type=ChangeAnim
+trigger1=Time>0
+value=anim
+
+[State 5010,5]
+type=StateTypeSet
+triggerall=!Time
+trigger1=GetHitVar(yvel)!=0||GetHitVar(fall)
+trigger2=Pos Y!=0
+StateType=a
+
+[State 5010,6]
+type=ChangeState
+trigger1=HitShakeOver
+trigger1=GetHitVar(yvel)=0&&!GetHitVar(fall)
+value=5011
+
+[State 5010,7]
+type=ChangeState
+trigger1=HitShakeOver
+value=5030
+
+[State 5010,FFB Light]
+type=ForceFeedback
+trigger1=anim=5020+Var(51)
+persistent=0
+time=6
+waveform=square
+
+[State 5010,FFB Medium]
+type=ForceFeedback
+trigger1=anim=5021+Var(51)
+persistent=0
+time=8
+waveform=sinesquare
+ampl=110,-1,-.3
+
+[State 5010,FFB Hard]
+type=ForceFeedback
+trigger1=anim=5022+Var(51)
+persistent=0
+time=15
+waveform=sinesquare
+ampl=140
+
+[Statedef 5011]
+type=C
+movetype=H
+physics=C
+
+[State 5011,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+
+[State 5011,2]
+type=ChangeAnim
+trigger1=!AnimTime
+value=(5025+GetHitVar(animtype))+Var(51)
+
+[State 5011,3]
+type=VelMul
+trigger1=Time>=GetHitVar(slidetime)
+x=.6
+
+[State 5011,4]
+type=VelSet
+trigger1=HitOver
+x=0
+
+[State 5011,5]
+type=DefenceMulSet
+trigger1=HitOver
+value=1
+
+[State 5011,6]
+type=ChangeState
+trigger1=HitOver
+value=11
+ctrl=1
+
+[Statedef 5020]
+type=A
+movetype=H
+physics=N
+velset=0,0
+
+[State 5020,1]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)!=[3,5]
+value=(ifelse((GetHitVar(airtype)=1),5000,5010)+GetHitVar(animtype))+Var(51)
+
+[State 5020,2]
+type=ChangeAnim
+trigger1=!Time
+trigger1=GetHitVar(animtype)=[3,5]
+value=5030+Var(51)
+
+[State 5020,3]
+type=ChangeAnim
+trigger1=!Time
+trigger1=(GetHitVar(animtype)=[4,5])&&(SelfAnimExist(5047+GetHitVar(animtype)))+Var(51)
+value=(5047+GetHitVar(animtype))+Var(51)
+
+[State 5020,4]
+type=ChangeAnim
+trigger1=Time>0
+value=anim
+
+[State 5020,5]
+type=ChangeState
+trigger1=HitShakeOver
+value=5030
+
+[State 5020,FFB Light]
+type=ForceFeedback
+trigger1=anim=5000+Var(51)
+trigger2=anim=5010+Var(51)
+persistent=0
+time=6
+waveform=square
+
+[State 5020,FFB Medium]
+type=ForceFeedback
+trigger1=anim=5001+Var(51)
+trigger2=anim=5011+Var(51)
+persistent=0
+time=8
+waveform=sinesquare
+ampl=110,-1,-.3
+
+[State 5020,FFB Hard]
+type=ForceFeedback
+trigger1=anim=5012+Var(51)
+trigger2=anim=5002+Var(51)
+trigger3=anim=5030+Var(51)
+trigger4=(anim=[5051,5059])+Var(51)
+persistent=0
+time=15
+waveform=sinesquare
+ampl=140
+
+[Statedef 5030]
+type=A
+movetype=H
+physics=N
+ctrl=0
+
+[State 5030,1]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5030,2]
+type=HitVelSet
+trigger1=!Time
+x=1
+y=1
+
+[State 5030,3]
+type=ChangeState
+triggerall=!HitFall
+trigger1=HitOver
+trigger2=Vel Y>0
+trigger2=Pos Y>=10
+value=5040
+
+[State 5030,4]
+type=ChangeState
+triggerall=HitFall
+trigger1=HitOver
+trigger2=Vel Y>0
+trigger2=Pos Y>=10
+value=5050
+
+[State 5030,5]
+type=ChangeState
+trigger1=!AnimTime
+value=5035
+
+[Statedef 5035]
+type=A
+movetype=H
+physics=N
+
+[State 5035,1]
+type=ChangeAnim
+trigger1=!Time
+trigger1=SelfAnimExist(5035)
+trigger1=(Anim!=[5051,5059])+Var(51)
+trigger1=Anim!=5090+Var(51)
+value=5035+Var(51)
+
+[State 5035,2]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5035,3]
+type=ChangeState
+triggerall=!HitFall
+trigger1=HitOver
+trigger2=!AnimTime
+trigger3=Vel Y>0
+trigger3=Pos Y>=10
+trigger4=!Time
+trigger4=Anim!=5035+Var(51)
+value=5040
+
+[State 5035,4]
+type=ChangeState
+triggerall=HitFall
+trigger1=HitOver
+trigger2=!AnimTime
+trigger3=Vel Y>0
+trigger3=Pos Y>=10
+trigger4=!Time
+trigger4=Anim!=5035+Var(51)
+value=5050
+
+[Statedef 5040]
+type=A
+movetype=H
+physics=N
+
+[State 5040,1]
+type=ChangeState
+trigger1=!Alive
+value=5050
+
+[State 5040,2]
+type=ChangeAnim
+trigger1=!AnimTime
+trigger1=Anim!=5040+Var(51)
+trigger2=!Time
+trigger2=Anim!=5035+Var(51)
+value=5040+Var(51)
+
+[State 5040,3]
+type=CtrlSet
+trigger1=HitOver
+value=1
+
+[State 5040,4]
+type=StateTypeSet
+trigger1=HitOver
+movetype=I
+
+[State 5040,5]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5040,6]
+type=ChangeState
+trigger1=Vel Y>0
+trigger1=Pos Y>=0
+value=52
+
+[Statedef 5050]
+type=A
+movetype=H
+physics=N
+
+[State 5050,1]
+type=ChangeAnim
+trigger1=!AnimTime
+trigger1=Anim=5035+Var(51)
+trigger2=!Time
+trigger2=Anim!=5035+Var(51)
+trigger2=(Anim!=[5051,5059])+Var(51)&&(Anim!=[5061,5069])+Var(51)
+trigger2=Anim!=5090+Var(51)
+value=5050+Var(51)
+
+[State 5050,2]
+type=ChangeAnim
+trigger1=(anim=[5050,5059])+Var(51)
+trigger1=Vel Y>=ifelse(anim=5050+Var(51),1,-2)
+trigger1=SelfAnimExist(anim+10)+Var(51)
+value=anim+10
+persistent=0
+
+[State 5050,3]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5050,4]
+type=ChangeState
+triggerall=Vel Y>0
+triggerall=Pos Y>=-10
+triggerall=alive
+triggerall=CanRecover&&Var(49)>0
+trigger1=(Command="hold_a"||Command="hold_b"||Command="hold_c")&&Command="holdfwd"&&Command!="holdback"
+trigger2=(Command="hold_a"||Command="hold_b"||Command="hold_c")&&Command="holdback"&&Command!="holdfwd"
+value=Cond(Command="holdfwd",5220,5221)
+
+[State 5050,4]
+type=ChangeState
+triggerall=Vel Y>0
+triggerall=Pos Y>=-10
+triggerall=alive
+triggerall=CanRecover
+trigger1=Command="AB"||Command="AC"||Command="BC"
+value=5200
+
+[State 5050,5]
+type=ChangeState
+triggerall=Vel Y>-1
+triggerall=alive
+triggerall=CanRecover
+trigger1=Command="AB"||Command="AC"||Command="BC"
+value=5210
+
+[State 5050,6]
+type=ChangeState
+trigger1=Vel Y>0
+trigger1=Pos Y>=ifelse((anim=[5051,5059])+Var(51)||(anim=[5061,5069])+Var(51),0,25)
+value=5100
+
+[Statedef 5070]
+type=A
+movetype=H
+physics=N
+velset=0,0
+
+[State 5070,1]
+type=ChangeAnim
+trigger1=1
+value=5070+Var(51)
+
+[State 5070,2]
+type=ChangeState
+trigger1=HitShakeOver
+value=5071
+
+[State 5070,3]
+type=ForceFeedback
+trigger1=!Time
+time=12
+waveform=sinesquare
+ampl=140
+
+[Statedef 5071]
+type=A
+movetype=H
+physics=N
+
+[State 5071,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+y=1
+
+[State 5071,2]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5071,3]
+trigger1=Vel Y>0
+trigger1=Pos Y>=15
+type=ChangeState
+value=5110
+
+[Statedef 5080]
+type=L
+movetype=H
+physics=N
+velset=0,0
+
+[State 5080,1]
+type=VarSet
+trigger1=!Time
+sysvar(2)=ifelse(GetHitVar(yvel)=0,5080+Var(51),5090+Var(51))
+
+[State 5080,2]
+type=VarAdd
+trigger1=!Time
+trigger1=(anim=[5081,5089])+Var(51)||(anim=[5111,5119])+Var(51)
+trigger1=SelfAnimExist(sysvar(2)+(anim % 10))
+sysvar(2)=anim % 10
+
+[State 5080,3]
+type=VarSet
+trigger1=!Time
+trigger1=sysvar(2)=5090+Var(51)
+trigger1=!SelfAnimExist(5090)
+sysvar(2)=5030+Var(51)
+
+[State 5080,3]
+type=ChangeAnim
+trigger1=1
+value=sysvar(2)
+
+[State 5080,4]
+type=ChangeState
+trigger1=HitShakeOver
+trigger1=GetHitVar(yvel)=0
+value=5081
+
+[State 5080,5]
+type=ChangeState
+trigger1=HitShakeOver
+trigger1=GetHitVar(yvel)!=0
+value=5030
+
+[Statedef 5081]
+type=L
+movetype=H
+physics=C
+
+[State 5081,1]
+type=HitVelSet
+trigger1=!Time
+x=1
+
+[State 5081,2]
+type=VelSet
+trigger1=HitOver
+x=0
+
+[State 5081,3]
+type=VarSet
+trigger1=!Time
+sysvar(0)=1
+
+[State 5081,4]
+type=ChangeState
+trigger1=HitOver
+value=5110
+
+[Statedef 5100]
+type=L
+movetype=H
+physics=N
+
+[State 0,EnvShake]
+type=EnvShake
+trigger1=!Time
+time=8
+ampl=5
+
+[State 5100,1]
+type=VelSet
+trigger1=!Time
+trigger1=GetHitVar(fall.yvel)=0
+trigger1=vel x>1
+x=1
+
+[State 5100,EnvShake]
+type=FallEnvShake
+trigger1=!Time
+
+[State 5100,Var]
+type=VarSet
+trigger1=!Time
+sysvar(1)=floor(vel y)
+
+[State 5100,2]
+type=ChangeAnim
+triggerall=!Time
+trigger1=(anim!=[5051,5059])+Var(51)&&(anim!=[5061,5069])+Var(51)
+trigger2=!SelfAnimExist(5100+(anim % 10))
+value=5100+Var(51)
+
+[State 5100,3]
+type=ChangeAnim
+trigger1=!Time
+trigger1=(anim=[5051,5059])+Var(51)||(anim=[5061,5069])+Var(51)
+trigger1=SelfAnimExist(5100+(anim % 10))
+value=(5100)+Var(51)+(anim % 10)
+
+[State 5100,4]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 5100,5]
+type=VelSet
+trigger1=!Time
+y=0
+
+[State 5100,6]
+type=VelMul
+trigger1=!Time
+x=0.75
+
+[State 5100,7]
+type=ChangeState
+trigger1=!Time
+trigger1=GetHitVar(fall.yvel)=0
+value=5110
+
+[State 5100,8]
+type=GameMakeAnim
+trigger1=Time=1
+value=60+(sysvar(1)>5)+(sysvar(1)>14)
+pos=-5,0
+under=sysvar(1)<=14
+
+[State 5100,9]
+type=HitFallDamage
+trigger1=Time=3
+
+[State 5100,10]
+type=PlaySnd
+trigger1=Time=1
+value=F7,(sysvar(1)>5)+(sysvar(1)>14)
+
+[State 5100,11]
+type=PosFreeze
+trigger1=1
+
+[State 5100,HitGroundMoanVariable]
+type=VarRandom
+trigger1=!Time
+v=7
+range=1,22
+
+[State 5100,Voice-1]
+type=PlaySnd
+triggerall=Var(7)=1&&alive=1
+trigger1=!Time
+value=5000,0
+
+[State 5100,Voice-2]
+type=PlaySnd
+triggerall=Var(7)=2&&alive=1
+trigger1=!Time
+value=5001,0
+
+[State 5100,Voice-3]
+type=PlaySnd
+triggerall=Var(7)=3&&alive=1
+trigger1=!Time
+value=5002,0
+
+[State 5100,Voice-4]
+type=PlaySnd
+triggerall=Var(7)=4&&alive=1
+trigger1=!Time
+value=5003,0
+
+[State 5100,VarSet]
+type=VarSet
+trigger1=Var(7)=1||Var(7)=2||Var(7)=3||Var(7)=4
+v=7
+value=5
+
+[State 5100,12]
+type=ChangeState
+trigger1=!AnimTime
+value=5101
+
+[State 5100,13]
+type=ForceFeedback
+trigger1=!Time
+waveform=sinesquare
+ampl=128,-3,-.2,.005
+time=20
+
+[Statedef 5101]
+type=L
+movetype=H
+physics=N
+
+[State 5101,1]
+type=ChangeAnim
+triggerall=!Time
+trigger1=(anim!=[5101,5109])+Var(51)
+trigger2=!SelfAnimExist(5160+(anim % 10))
+value=5160+Var(51)
+
+[State 5101,2]
+type=ChangeAnim
+triggerall=!Time
+trigger1=(anim=[5101,5109])+Var(51)
+trigger1=SelfAnimExist(5160+(anim % 10))
+value=(5160)+Var(51)+(anim % 10)
+
+[State 5101,3]
+type=HitFallVel
+trigger1=!Time
+
+[State 5101,4]
+type=PosSet
+trigger1=!Time
+y=20
+
+[State 5101,5]
+type=VelAdd
+trigger1=1
+y=.4
+
+[State 5101,6]
+trigger1=Vel Y>0
+trigger1=Pos Y>=12
+type=ChangeState
+value=5110
+
+[Statedef 5110]
+type=L
+movetype=H
+physics=N
+
+[State 5110,EnvShake]
+type=FallEnvShake
+trigger1=!Time
+
+[State 5110,1]
+type=ChangeAnim
+persistent=0
+trigger1=SelfAnimExist(5110+(anim % 10))
+trigger1=(anim=[5081,5089])+Var(51)
+value=(5110)+Var(51)+(anim % 10)
+
+[State 5110,2]
+type=ChangeAnim
+triggerall=!Time
+triggerall=(anim!=[5110,5119])+Var(51)
+trigger1=(anim!=[5161,5169])+Var(51)
+trigger2=!SelfAnimExist(5170+(anim % 10))
+value=5170+Var(51)
+
+[State 5110,3]
+type=ChangeAnim
+triggerall=!Time
+triggerall=(anim!=[5110,5119])+Var(51)
+trigger1=(anim=[5161,5169])+Var(51)
+trigger1=SelfAnimExist(5170+(anim % 10))
+value=(5170+Var(51))+(anim % 10)
+
+[State 5110,4]
+type=HitFallDamage
+trigger1=!Time
+
+[State 5110,5]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 5110,Var]
+type=VarSet
+trigger1=!Time
+trigger1=GetHitVar(fall.yvel)!=0
+sysvar(1)=floor(vel y)
+
+[State 5110,6]
+type=PlaySnd
+trigger1=!Time
+trigger1=!SysVar(0)
+value=F7,(sysvar(1)>5)+(sysvar(1)>14)
+
+[State 5110,7]
+type=GameMakeAnim
+trigger1=!Time
+trigger1=!SysVar(0)
+value=60+(sysvar(1)>5)+(sysvar(1)>14)
+pos=-5,0
+under=sysvar(1)<=14
+
+[State 5110,8]
+type=VelSet
+trigger1=!Time
+y=0
+
+[State 5110,9]
+type=ChangeAnim
+persistent=0
+triggerall=(anim=[5171,5179])+Var(51)
+triggerall=SelfAnimExist(5110+(anim % 10))
+trigger1=!AnimTime
+trigger2=SysVar(0)
+value=(5110)+Var(51)+(anim % 10)
+
+[State 5110,10]
+type=ChangeAnim
+persistent=0
+triggerall=(Anim!=[5111,5119])+Var(51)
+trigger1=!AnimTime
+trigger2=SysVar(0)
+value=5110+Var(51)
+
+[State 5110,11]
+type=ChangeState
+triggerall=!alive
+trigger1=!AnimTime
+trigger2=SysVar(0)
+trigger3=(Anim=[5110,5119])+Var(51)
+value=5150
+
+[State 5110,12]
+type=VarSet
+trigger1=SysVar(0)
+trigger1=!Time
+sysvar(0)=0
+
+[State 5110,13]
+type=VelMul
+trigger1=1
+x=0.85
+
+[State 5110,14]
+type=ForceFeedback
+trigger1=alive
+trigger1=!Time
+time=8
+ampl=240
+waveform=sine
+
+[State 5110,15]
+type=ForceFeedback
+trigger1=!alive
+trigger1=!Time
+ampl=200,7,-.467
+time=30
+waveform=sine
+
+[State 5110,16]
+type=ChangeState
+TriggerALL=Time>=25
+trigger1=(Var(49)=1)&&Command="holdfwd"
+value=5220
+ctrl=0
+
+[State 5110,17]
+type=ChangeState
+TriggerALL=Time>=25
+trigger1=(Var(49)=1)&&Command="holdback"
+value=5221
+ctrl=0
+
+[Statedef 5120]
+type=L
+movetype=I
+physics=N
+
+[State 0,VarSet]
+type=VarSet
+trigger1=!Time
+v=1
+value=Cond(Random<333,16,Cond((Random=[333,665]),17,16))
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 5120,1a]
+type=ChangeAnim
+triggerall=!Time
+triggerall=Life>0
+trigger1=(anim!=[5111,5119])+Var(51)
+trigger2=!SelfAnimExist(5120+(anim % 10))
+value=5120+Var(51)
+
+[State 5120,1b]
+type=ChangeAnim
+triggerall=!Time
+triggerall=Life>0
+trigger1=(anim=[5111,5119])+Var(51)
+trigger1=SelfAnimExist(5120+(anim % 10))
+value=(5120)+Var(51)+(anim % 10)
+
+[State 5120,2]
+type=VelSet
+trigger1=!Time
+x=0
+
+[State 5120,3]
+type=NotHitBy
+trigger1=1
+value=SCA
+time=1
+
+[State 5120,4]
+type=HitFallSet
+trigger1=!AnimTime
+value=1
+
+[State 5120,5]
+type=NotHitBy
+trigger1=!AnimTime
+value=,NT,ST,HT
+time=12
+
+[State 5120,6]
+type=NotHitBy
+trigger1=!AnimTime
+value2=SCA
+time=3
+
+[State 5120,Voice-NotBad]
+type=PlaySnd
+triggerall=var(8)=[1,3]
+trigger1=!Time
+value=198,0
+volume=185
+
+[State 5120,varset]
+type=varset
+trigger1=var(8)=[1,3]
+v=8
+value=5
+
+[State 5120,7]
+type=ChangeState
+trigger1=(Var(49)=0)&&(AnimTime=0)
+value=0
+ctrl=1
+
+[State 5120,7]
+type=ChangeState
+trigger1=(Var(49)=1)&&Command="holdfwd"
+value=5220
+ctrl=0
+
+[State 5120,7]
+type=ChangeState
+trigger1=(Var(49)=1)&&Command="holdback"
+value=5221
+ctrl=0
+
+[Statedef 5150]
+type=L
+movetype=H
+physics=N
+sprpriority=-3
+
+[State 5150,1]
+type=ChangeAnim
+triggerall=!Time
+triggerall=SelfAnimExist(5140)
+triggerall=Life>0
+trigger1=(anim!=[5111,5119])+Var(51)&&(anim!=[5171,5179])+Var(51)
+trigger2=!SelfAnimExist(5140+(anim % 10))
+value=5140+Var(51)
+
+[State 5150,3]
+type=ChangeAnim
+trigger1=!Time
+trigger1=(anim=[5111,5119])+Var(51)||(anim=[5171,5179])+Var(51)
+trigger1=SelfAnimExist(5140+(anim % 10))
+value=(5140+Var(51))+(anim % 10)
+
+[State 5150,4]
+type=ChangeAnim
+persistent=0
+trigger1=!Time
+trigger1=MatchOver=1
+trigger1=(Anim=[5140,5149])+Var(51)
+trigger1=SelfAnimExist(anim+10)
+value=anim+10
+
+[State 5150,6]
+type=VelMul
+trigger1=1
+x=0.85
+
+[State 5150,7]
+type=VelSet
+trigger1=Vel x<.05
+persistent=0
+x=0
+
+[State 5150,8]
+type=NotHitBy
+trigger1=1
+value=SCA
+time=1
+
+[Statedef 5200]
+type=A
+movetype=H
+physics=N
+
+[State 0,VarSet]
+type=VarSet
+trigger1=!Time
+v=1
+value=Cond(Random<333,16,Cond((Random=[333,665]),17,16))
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S60,12
+volumescale=100
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S40,2
+volumescale=75
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S1000,27
+volumescale=100
+
+[State 100,PalFX]
+Type=PalFX
+Trigger1=!Time
+Time=15
+Add=256,256,256
+SinAdd=-256,-256,-256,60
+IgnoreHitPause=1
+
+[State 5200,1]
+type=ChangeAnim
+trigger1=Anim=5035+Var(51)
+trigger1=!AnimTime
+value=5050+Var(51)
+
+[State 5200,2]
+type=VelAdd
+trigger1=1
+y=GetHitVar(yaccel)
+
+[State 5200,3]
+type=SelfState
+trigger1=Vel Y>0
+trigger1=Pos Y>=10
+value=5201
+
+[Statedef 5201]
+type=A
+movetype=H
+physics=A
+anim=5200+Var(51)
+
+[State 5201,1]
+type=Turn
+trigger1=!Time
+trigger1=p2dist X<-5
+
+[State 5201,2]
+type=VelSet
+trigger1=!Time
+x=-.15
+y=-3.5
+
+[State 5201,3]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 5201,4]
+type=NotHitBy
+trigger1=1
+value=SCA
+time=1
+
+[State 5201,5]
+type=PalFX
+trigger1=!Time
+time=3
+add=128,128,128
+
+[State 5201,6]
+type=GameMakeAnim
+trigger1=Time=1
+value=60
+pos=0,0
+under=1
+
+[Statedef 5210]
+type=A
+movetype=I
+physics=N
+anim=5210+Var(51)
+ctrl=0
+
+[State 100,PalFX]
+Type=PalFX
+Trigger1=!Time
+Time=15
+Add=256,256,256
+SinAdd=-256,-256,-256,60
+IgnoreHitPause=1
+
+[State 0,VarSet]
+type=VarSet
+trigger1=!Time
+v=1
+value=Cond(Random<333,16,Cond((Random=[333,665]),17,16))
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!Time
+value=S0,Var(1)
+volumescale=100
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S60,12
+volumescale=100
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S40,2
+volumescale=75
+
+[State 0,PlaySnd]
+type=PlaySnd
+trigger1=!time
+value=S1000,27
+volumescale=100
+
+[State 0,Explod]
+type=Explod
+trigger1=!Time
+anim=7019
+ID=7019
+pos=0,-38
+scale=0.3,0.3*0.5
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=-1
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+persistent=5
+supermovetime=99999
+pausemovetime=99999
+Angle=45
+
+[State 0,Explod]
+type=Explod
+trigger1=Time=5
+anim=7019
+ID=7019
+pos=0,-38
+scale=0.3,0.3*0.5
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=-1
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+persistent=5
+supermovetime=99999
+pausemovetime=99999
+Angle=45+90
+
+[State 5210,1]
+type=PosFreeze
+trigger1=!Time
+value=4
+
+[State 5210,2]
+type=Turn
+trigger1=!Time
+trigger1=p2dist X<-20
+
+[State 5210,1]
+type=VelMul
+trigger1=Time=4
+x=.8
+y=.8
+
+[State 5210,1]
+type=VelAdd
+trigger1=Time=4
+y=-4.5
+
+[State 5210,1]
+type=VelMul
+trigger1=Time=4
+trigger1=Vel Y>0
+y=.5
+
+[State 5210,1]
+type=VelAdd
+trigger1=Time=4
+trigger1=Vel Y>-3
+y=-2
+
+[State 5210,1]
+type=VelAdd
+trigger1=Time=4
+trigger1=Vel Y>-2
+y=-1
+
+[State 5210,2]
+type=VelAdd
+trigger1=Time=4
+trigger1=Command="holdup"
+y=-2
+
+[State 5210,2]
+type=VelAdd
+trigger1=Time=4
+trigger1=Command="holddown"
+y=1.5
+
+[State 5210,2]
+type=VelMul
+trigger1=Time=4
+trigger1=Command="holdfwd"
+x=1
+
+[State 5210,2]
+type=VelAdd
+trigger1=Time=4
+trigger1=Command="holdback"
+x=-1
+
+[State 5210,3]
+type=NotHitBy
+trigger1=!Time
+value=SCA
+time=15
+
+[State 5210,4]
+type=CtrlSet
+trigger1=Time=20
+value=1
+
+[State 5210,5]
+type=VelAdd
+trigger1=Time>=4
+y=.35
+
+[State 5210,5]
+type=ChangeState
+trigger1=Vel Y>0
+trigger1=Pos Y>=0
+value=52
+ctrl=1
+
+[Statedef 5220]
+type=L
+movetype=I
+physics=S
+ctrl=0
+velset=0,0
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 5210,1]
+type=PalFX
+trigger1=!Time
+Time=15
+Add=128,128,128
+SinAdd=-128,-128,-128,60
+
+[State 0,RecoverySnd(Beep)]
+type=PlaySnd
+trigger1=!Time
+value=S1000,27
+volumescale=100
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=!Time
+value=5220+Var(51)
+elem=1
+ignorehitpause=1
+persistent=0
+
+[State 9000,VarSet]
+type=VarSet
+trigger1=!Time
+v=49
+value=0
+
+[State 0,Turn]
+type=Turn
+TriggerALL=Time=21
+trigger1=P2Dist X<=-10
+ignorehitpause=1
+persistent=0
+
+[State 9000,VelSet]
+type=VelSet
+trigger1=AnimElemTime(2)>=0&&Time<20
+x=8
+
+[State 9000,VelSet]
+type=VelSet
+trigger1=Time=20
+x=2.5
+Persistent=0
+
+[State 9000,PlayerPush]
+type=PlayerPush
+trigger1=1
+value=0
+
+[State 9000,NotHitBy]
+type=NotHitBy
+trigger1=1
+value=SCA,AA,AP,AT
+
+[State 9000,End]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+ctrl=1
+
+[Statedef 5221]
+type=L
+movetype=I
+physics=S
+ctrl=0
+velset=0,0
+
+[State 0,PosSet]
+type=PosSet
+trigger1=!Time
+y=0
+
+[State 5210,1]
+type=PalFX
+trigger1=!Time
+Time=15
+Add=128,128,128
+SinAdd=-128,-128,-128,60
+
+[State 0,RecoverySnd(Beep)]
+type=PlaySnd
+trigger1=!Time
+value=S1000,27
+volumescale=100
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+trigger1=!Time
+value=5221+Var(51)
+elem=1
+ignorehitpause=1
+persistent=0
+
+[State 9000,VarSet]
+type=VarSet
+trigger1=!Time
+v=49
+value=0
+
+[State 9000,VelSet]
+type=VelSet
+trigger1=AnimElemTime(2)>=0&&Time<20
+x=-8
+
+[State 9000,VelSet]
+type=VelSet
+trigger1=Time=20
+x=-2.5
+Persistent=0
+
+[State 9000,PlayerPush]
+type=PlayerPush
+trigger1=1
+value=0
+
+[State 9000,NotHitBy]
+type=NotHitBy
+trigger1=1
+value=SCA,AA,AP,AT
+
+[State 9000,End]
+type=ChangeState
+trigger1=!AnimTime
+value=0
+ctrl=1
+
+[Statedef 5300]
+type=S
+ctrl=0
+anim=5300+Var(51)
+velset=0,0
+
+[State 5300,1]
+type=changestate
+trigger1=time=100
+value=0
+ctrl=1
+
+[Statedef 5500]
+type=S
+ctrl=0
+anim=5300+Var(51)
+velset=0,0
+
+[State 5500,1]
+type=ChangeAnim
+trigger1=!Time
+trigger1=SelfAnimExist(5500)
+value=5500
+
+[Statedef 5900]
+type=S
+
+[State 5900,1]
+type=VarRangeSet
+trigger1=!Time
+value=0
+First=0
+Last=34
+
+[State 5900,1]
+type=VarRangeSet
+trigger1=!Time
+value=0
+First=36
+Last=50
+
+[State 5900,2]
+type=VarRangeSet
+trigger1=roundsexisted=0
+fvalue=0
+
+[State 5900,3]
+type=RemapPal
+trigger1=1
+source=0,0
+dest=0,0
+
+[State 5900,5]
+type=ChangeState
+trigger1=roundno=1
+value=190
+
+[State 5900]
+type=ChangeState
+trigger1=1
+value=1
+
+[Statedef -2]
+
+[State 0]
+type=VelAdd
+Trigger1=(StateNo=[245,265])||(StateNo=[345,365])||(StateNo=[445,455])
+y=-0.05
+ignorehitpause=1
+
+[State 0,AfterImageTime]
+type=AfterImageTime
+Trigger1=Time=1&&PrevStateNo=1100
+time=0
+ignorehitpause=1
+persistent=0
+
+[State 0,AfterImageTime]
+type=AfterImageTime
+Trigger1=PrevStateNo=1100&&MoveType=H
+time=0
+ignorehitpause=1
+persistent=0
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=Pos Y>=0
+id=45
+ignorehitpause=1
+
+[State 0,VarRandom]
+type=VarRandom
+trigger1=1
+v=59
+range=0,1000
+ignorehitpause=1
+
+[State -1,assertspecial]
+type=assertspecial
+Trigger1=AIlevel
+flag=noairguard
+flag2=nocrouchguard
+flag3=nostandguard
+
+[State 0,NotHitBy]
+type=NotHitBy
+Trigger1=NumHelper(1161)&&!IsHelper
+value=SCA,NA,SA,NP,SP,NT,ST
+time=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=PrevStateNo=[200,499]
+Trigger1=Time=1
+id=201
+ignorehitpause=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=NumExplod(110)&&Pos Y>=0
+id=110
+ignorehitpause=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=StateNo!=1205
+id=1206
+ignorehitpause=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=StateNo!=1250&&StateNo!=1520
+id=1270
+ignorehitpause=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=StateNo!=500&&StateNo!=506&&StateNo!=[1150,1155]
+Trigger2=StateNo=1155&&Time>=15
+id=511
+ignorehitpause=1
+
+[State 0,RemoveExplod]
+type=RemoveExplod
+Trigger1=StateNo!=500
+id=516
+ignorehitpause=1
+
+[State 0,Explod]
+type=Explod
+trigger1=PrevStateNo=1100&&Time=1
+anim=9999
+ID=11001
+pos=0,0
+scale=1,1
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=600
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=0
+pausemovetime=0
+PERSISTENT=0
+
+[State 0,PalFX]
+Type=PalFX
+Trigger1=Command="SUPER B"&&NumExplod(11001)
+Time=15
+Add=200,0,32
+SinAdd=-200,0,-32,60
+IgnoreHitPause=1
+Persistent=10
+
+[State 0,Explod]
+type=Explod
+trigger1=(PrevStateNo=[1150,1160])&&Time=1
+anim=9999
+ID=11501
+pos=0,0
+scale=1,1
+vel=0,0
+facing=1
+vfacing=1
+postype=p1
+bindtime=0
+removetime=900
+sprpriority=0
+ontop=0
+ownpal=1
+removeongethit=1
+ignorehitpause=1
+supermovetime=0
+pausemovetime=0
+PERSISTENT=0
+
+[State 0,PalFX]
+Type=PalFX
+Trigger1=Command="SUPER B2"&&NumExplod(11501)
+Time=15
+Add=200,0,32
+SinAdd=-200,0,-32,60
+IgnoreHitPause=1
+Persistent=10
+
+[State -2,ChangeAnim]
+type=ChangeAnim
+Trigger1=Anim=[5,6]
+value=(Anim+2)+Var(51)
+
+[State 0]
+type=null
+TriggerALL=StateNo=190
+Trigger1=Var(55)=16
+Trigger1=Cond(Teamside=1,Command="holdfwd",Command="holdback")
+Trigger1=Var(55):=1
+Trigger2=Var(55)=1
+Trigger2=Cond(Teamside=1,Command="holdback",Command="holdfwd")
+Trigger2=Var(55):=16
+
+[State 0,ChangeAnim]
+type=ChangeAnim
+TriggerALL=StateNo=190
+Trigger1=Time=1
+value=Cond(Var(51)=0,0,Cond(Var(51)=10000,10000,11000))
+elem=AnimElemNo(0)
+ignorehitpause=1
+
+[State 0,Modexplod]
+type=ModifyExplod
+TriggerALL=NumExplod(108)>0
+TriggerALL=Time>=1
+Trigger1=PrevStateNo=60
+Trigger1=StateNo!=[61,62]
+Trigger2=StateNo=70
+ID=108
+vel=-2,0
+pos=-5,-40
+scale=0.5,0.5
+facing=1
+postype=p1
+bindtime=0
+removetime=-2
+sprpriority=3
+ontop=0
+ownpal=1
+trans=AddAlpha
+Alpha=150,256
+removeongethit=1
+ignorehitpause=1
+persistent=0
+
+[State 0,Helper]
+type=Helper
+TriggerALL=!NumHelper(705)
+Trigger1=RoundState=2
+helpertype=normal
+name="Helper"
+ID=705
+stateno=708
+pos=0,0
+postype=p1
+facing=1
+keyctrl=0
+ownpal=1
+supermovetime=99999
+pausemovetime=99999
+
+[State 0,Helper]
+type=Helper
+TriggerALL=!NumHelper(999)
+trigger1=RoundState=2
+helpertype=normal
+name="999"
+ID=999
+stateno=999
+pos=0,0
+postype=p1
+facing=1
+keyctrl=0
+ownpal=1
+size.xscale=0
+size.yscale=0
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+supermovetime=999999
+pausemovetime=999999
+
+[Statedef -3]
+
+[State -3]
+type=null
+Trigger1=!NumHelper(1750)
+Trigger1=Var(36):=0
+
+[State -3,Helper]
+type=Helper
+TriggerALL=!numhelper(1750)&&!Var(35)&&!AiLevel
+TriggerALL=(StateNo!=[1100,1149])&&(StateNo!=[1500,1999])
+TriggerALL=RoundState=2&&ctrl
+TriggerALL=MoveType!=H
+Trigger1=Command="x"
+helpertype=player
+name="1750"
+ID=1750
+stateno=1750
+pos=75,0
+postype=p1
+facing=1
+keyCtrl=0
+ownpal=1
+size.ground.back=5
+size.ground.front=5
+size.air.back=5
+size.air.front=5
+size.height=50
+
+[State -3]
+type=remappal
+Trigger1=1
+source=0,0
+dest=VAR(54),VAR(55)
+ignorehitpause=1
+
+[State -3]
+type=null
+Trigger1=!Var(45)
+Trigger1=var(54):=10
+Trigger2=Var(45)=1
+Trigger2=var(54):=11
+
+[State -3]
+type=null
+TriggerALL=Var(53)=1000
+Trigger1=PalNo=1
+Trigger1=var(55):=1
+Trigger2=PalNo=2
+Trigger2=var(55):=2
+Trigger3=PalNo=3
+Trigger3=var(55):=3
+Trigger4=PalNo=4
+Trigger4=var(55):=4
+Trigger5=PalNo=5
+Trigger5=var(55):=5
+Trigger6=PalNo=6
+Trigger6=var(55):=6
+Trigger7=PalNo=7
+Trigger7=var(55):=7
+Trigger8=PalNo=8
+Trigger8=var(55):=8
+Trigger9=PalNo=9
+Trigger9=var(55):=9
+Trigger10=PalNo=10
+Trigger10=var(55):=10
+Trigger11=PalNo=11
+Trigger11=var(55):=11
+Trigger12=PalNo=12
+Trigger12=var(55):=12
+
+[State -3]
+type=varSet
+Trigger1=var(53)>0
+var(53)=var(53)-1
+ignorehitpause=1
+
+[State -3,VarSet]
+type=VarSet
+TriggerALL=NumHelper(700)>0
+Trigger1=Helper(700),StateNo=700
+Trigger2=Helper(700),StateNo=703
+v=51
+value=0
+
+[State -3,VarSet]
+type=VarSet
+TriggerALL=NumHelper(700)>0
+Trigger1=Helper(700),StateNo=701
+Trigger2=Helper(700),StateNo=704
+v=51
+value=10000
+
+[State -3,VarSet]
+type=VarSet
+TriggerALL=NumHelper(700)>0
+Trigger1=Helper(700),StateNo=702
+v=51
+value=11000
+
+[State -3,VarSet]
+type=VarSet
+Trigger1=VAR(50)=0
+Trigger2=VAR(50)=3
+v=51
+value=0
+
+[State -3,VarSet]
+type=VarSet
+Trigger1=VAR(50)=1
+Trigger2=VAR(50)=4
+v=51
+value=10000
+
+[State 0,VarSet]
+type=VarSet
+Trigger1=VAR(50)=2
+v=51
+value=11000
+
+[State 0,Helper]
+type=Helper
+TriggerALL=!NumHelper(313)
+Trigger1=P2MoveType=H&&P2StateNo=312&&Enemy,Time=1
+helpertype=normal
+name="313"
+ID=313
+stateno=313
+pos=0,0
+postype=P1
+facing=1
+keyctrl=0
+ownpal=0
+supermovetime=0
+pausemovetime=0
+size.xscale=0
+size.yscale=0
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+ignorehitpause=1
+Persistent=0
+
+[State -3,Helper]
+type=Helper
+TriggerALL=P2MoveType=H&&!NumHelper(413)
+Trigger1=Enemy,Time=1&&P2stateno=412
+helpertype=normal
+name="413"
+ID=413
+stateno=413
+pos=0,0
+postype=P2
+facing=1
+keyctrl=0
+ownpal=0
+supermovetime=0
+pausemovetime=0
+size.xscale=0
+size.yscale=0
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+ignorehitpause=1
+Persistent=0
+
+[State -3,Helper]
+type=Helper
+TriggerALL=P2MoveType=H&&!NumHelper(1536)
+Trigger1=Enemy,Time=1&&P2StateNo=1533
+helpertype=normal
+name="1536"
+ID=1536
+stateno=1536
+pos=0,0
+postype=P2
+facing=1
+keyctrl=0
+ownpal=0
+supermovetime=0
+pausemovetime=0
+size.xscale=0
+size.yscale=0
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+ignorehitpause=1
+Persistent=0
+
+[State -3,Helper]
+type=Helper
+TriggerALL=Enemy,MoveType=H
+TriggerALL=numhelper(908)=0
+Trigger1=Enemy,StateNo=906
+helpertype=normal
+name="908"
+ID=908
+stateno=908
+pos=0,-30
+postype=p2
+facing=1
+keyCtrl=0
+ownpal=1
+
+[State -3,Helper]
+type=Helper
+TriggerALL=Enemy,MoveType=H
+TriggerALL=numhelper(909)=0
+Trigger1=Enemy,StateNo=[904,905]
+Trigger2=Enemy,StateNo=1532
+helpertype=normal
+name="P2 Shockwaves"
+ID=909
+stateno=909
+pos=0,0
+postype=p1
+facing=1
+keyCtrl=0
+ownpal=1
+size.xscale=0
+size.yscale=0
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+
+[State 0,Helper]
+type=Helper
+TriggerALL=P2MoveType=H
+TriggerALL=numhelper(910)=0
+Trigger1=p2stateno=902
+helpertype=normal
+name="Wall Wave"
+ID=910
+stateno=910
+pos=0,-30
+postype=p2
+facing=1
+keyCtrl=0
+ownpal=1
+
+[State 0,Helper]
+type=Helper
+TriggerALL=P2MoveType=H
+TriggerALL=numhelper(912)=0
+Trigger1=p2stateno=911
+helpertype=normal
+name="KNOCKDOWN"
+ID=912
+stateno=912
+pos=0,0
+postype=p1
+facing=1
+keyCtrl=0
+ownpal=1
+
+[State 0,Helper]
+type=Helper
+TriggerALL=P2MoveType=H
+TriggerALL=numhelper(914)=0
+Trigger1=p2stateno=913
+helpertype=normal
+name="EMBED"
+ID=914
+stateno=914
+postype=p1
+facing=1
+keyCtrl=0
+ownpal=1
+
+[State 0,POWER-UP LIMITER]
+type=Helper
+Trigger1=NUMHELPER(15)=0
+helpertype=normal
+name="POWER-UP LIMITER"
+ID=15
+stateno=15
+pos=9999,9999
+postype=P1
+facing=1
+keyctrl=0
+ownpal=1
+supermovetime=999999
+pausemovetime=999999
+
+[State -3,Sheesh]
+type=helper
+Trigger1=AiLevel
+Trigger1=!NumHelper(699)
+name="Sheesh"
+ID=699
+stateno=699
+postype=p1
+ownpal=1
+keyctrl=0
+size.xscale=1
+size.yscale=1
+size.ground.back=0
+size.ground.front=0
+size.air.back=0
+size.air.front=0
+supermovetime=9999999999
+pausemovetime=9999999999
+ignorehitpause=1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=StateNo=20&&(Time>=1&&Time%30=0)
+value=S52,0
+volumescale=100
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=StateNo=20&&(Time>=1&&Time%30=0)
+value=S52,1
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=StateNo=60&&(AnimElem=5||AnimElem=8)
+Trigger2=StateNo=70&&(AnimElem=5||AnimElem=8)
+value=S52,0
+volumescale=100
+
+[State 0,PlaySnd]
+type=PlaySnd
+Trigger1=StateNo=60&&(AnimElem=5||AnimElem=8)
+Trigger2=StateNo=70&&(AnimElem=5||AnimElem=8)
+value=S52,1
+volumescale=25
+
+[State 0,PlaySnd]
+type=PlaySnd
+Triggerall=StateNo=40||StateNo=45
+Trigger1=Time=1
+value=S40,1
+volumescale=55
+channel=-1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Triggerall=StateNo=40||StateNo=45
+Trigger1=Time=1
+value=S60,12
+volumescale=25
+channel=-1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Triggerall=stateno=80
+Trigger1=Time=1
+value=S60,1
+volumescale=55
+channel=-1
+
+[State 0,PlaySnd]
+type=PlaySnd
+Triggerall=stateno=52
+Trigger1=time=1
+value=S52,1
+volumescale=50
+
+[State 0,StopSnd,1]
+type=StopSnd
+TriggerALL=Prevstateno=500||StateNo=1161||MoveType=H
+Trigger1=time=1
+channel=1
+
+[State 0,StopSnd,2]
+type=StopSnd
+TriggerALL=Prevstateno=500||StateNo=1161||MoveType=H
+Trigger1=time=1
+channel=2
+
+[State 0,StopSnd,3]
+type=StopSnd
+TriggerALL=Prevstateno=500||StateNo=1161||MoveType=H
+Trigger1=time=1
+channel=3
+
+[State 0,StopSnd,4]
+type=StopSnd
+TriggerALL=stateno!=[190,199]
+TriggerALL=stateno!=500
+TriggerALL=stateno!=506
+Trigger1=time=1
+channel=4
+
+[State 0,StopSnd,5]
+type=StopSnd
+TriggerALL=stateno!=[190,199]
+TriggerALL=stateno!=500
+TriggerALL=stateno!=506
+Trigger1=time=1
+channel=5
+
+[State 0,StopSnd,6]
+type=StopSnd
+TriggerALL=movetype=H
+Trigger1=time=1
+channel=6
+
+[State 0,StopSnd,7]
+type=StopSnd
+TriggerALL=movetype=H
+Trigger1=time=1
+channel=7
+
+[State 0,PlaySnd]
+type=PlaySnd
+TriggerALL=!IsHelper
+Trigger1=movetype=H&&(stateno!=[0,155])&&!time&&HitOver=0&&random%2=0
+value=S0,41+Random%10
+Volumescale=100

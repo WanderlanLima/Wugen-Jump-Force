@@ -86,13 +86,24 @@ def read_def(path: Path) -> list[dict]:
     return out
 
 
+def states(f: Path) -> bool:
+    """Um .dll que é texto: há autores que chamam assim o arquivo de estados."""
+    if f.suffix.lower() != ".dll":
+        return False
+    try:
+        b = f.read_bytes()
+    except OSError:
+        return False
+    return not b.startswith(b"MZ") and b"\0" not in b and b"statedef" in b.lower()
+
+
 def files_of(folder: Path) -> tuple[list[Path], int]:
     """O que vai no zip, e quantos arquivos ficam de fora."""
     good, bad = [], 0
     for f in sorted(folder.rglob("*")):
         if f.is_symlink() or not f.is_file():
             continue
-        if f.suffix.lower() in JUNK:
+        if f.suffix.lower() in JUNK and not states(f):
             bad += 1
         else:
             good.append(f)
