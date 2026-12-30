@@ -110,8 +110,12 @@ def parte(assets, n, of, base):
             print(f"{k}/{len(todo)}", "ok " if r["ok"] else "NAO", r["zip"], r.get("verdict", ""), r.get("why", ""), flush=True)
 
 
-def rounds(rgc, seeds):
-    """Fights against KFM, one for each seed: (clean ones, what they said)."""
+def rounds(rgc, seeds, hands=False):
+    """Fights against KFM, one for each seed: (clean ones, what they said).
+    `hands`: someone presses its buttons, instead of the CPU."""
+    os.environ.pop("MAOS", None)
+    if hands:
+        os.environ["MAOS"] = "1"
     said = []
     for n in range(1, seeds + 1):
         os.environ["SEED"] = str(n)
@@ -178,6 +182,9 @@ def mend(a, base):
         clean, said = rounds(work / "feito" / "i" / item["file"], 8)
         got |= {"id": item["id"], "name": item["name"], "author": item["author"], "fingerprint": item["fingerprint"],
                 "common": best[1] if best[3] else None, "did": best[3], "clean": clean, "fights": said, "ok": clean >= 5}
+        played, got["hands"] = rounds(work / "feito" / "i" / item["file"], 6, hands=True)
+        fix = json.loads((here / "conserto/remendos.json").read_text(encoding="utf-8")).get(a["name"][:-4], {})
+        got |= {"played": played, "ok": "aceito" in fix or (clean >= 5 and played >= 4)}
         got.pop("why", None)
         if item.get("face"):
             shutil.copy(work / "feito" / "i" / item["face"]["file"], base / "retratos")
@@ -201,6 +208,8 @@ def conserto(assets, n, of, base):
     names = set((here / "fora.txt").read_text().split())
     if os.environ.get("QUAIS") == "originais":
         names = {p.stem + ".zip" for p in (here / "originais").glob("*.dll")}
+    if os.environ.get("QUAIS") == "remendos":
+        names = {n + ".zip" for n in json.loads((here / "remendos.json").read_text(encoding="utf-8")) if n != "_"} | {"fiamma_LMT.zip", "Mewtwo.zip"}
     mine = [a for a in json.load(open(assets)) if a["name"] in names][int(n)::int(of)]
     with open(base / f"conserto-{n}.jsonl", "w") as f:
         for a in mine:

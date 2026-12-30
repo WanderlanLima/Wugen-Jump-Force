@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       quais:
-        description: fora (todos os de fora.txt) ou originais (os que têm o .dll do autor)
+        description: fora (todos os de fora.txt), originais (os que têm o .dll do autor) ou remendos (os de remendos.json)
         default: originais
       release:
         description: onde pôr os zips
