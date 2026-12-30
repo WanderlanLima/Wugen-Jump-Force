@@ -17,6 +17,8 @@ import sys
 import zipfile
 
 
+# loads, but froze in one state for over 20 s of its fight or never hit
+DOUBTFUL = re.compile("PRESO|PARADO|NAO_CAUSOU|POSICAO")
 # portraits a pack: the first ones show while the others are on their way
 PACK = 200
 
@@ -53,7 +55,7 @@ def main(a):
     for c in chars:
         f, stem = files.get(c["zip"]), c["zip"][:-4]
         t = {} if tested is None else tested.get(c["zip"], {"ok": False})
-        if not f or not f.get("sha256") or not t.get("ok", True):
+        if not f or not f.get("sha256") or not t.get("ok", True) or DOUBTFUL.search(t.get("verdict", "")):
             left.append(c["zip"])
             continue
         name = shown(c)
