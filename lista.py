@@ -5,6 +5,8 @@
 
 assets.json: [{name, size, sha256, url}] of the releases. resultados.json (from
 the test): {zip name: {ok, fingerprint, face}}; those that failed stay out.
+conserto.json beside resultados.json (from consertar.yml: {zip name: {ok, clean,
+fixed}}) has the last word on those it names.
 Everything to publish goes to PASTA: jumpforce.json and the portraits, in packs
 the game gets from URL/<pack>.
 """
@@ -15,6 +17,8 @@ import re
 import pathlib
 import sys
 import zipfile
+
+MENDED = "https://github.com/WanderlanLima/Wugen-Jump-Force/releases/download/consertados/"
 
 
 # loads, but froze in one state for over 20 s of its fight or never hit
@@ -48,6 +52,9 @@ def main(a):
     out.mkdir(parents=True, exist_ok=True)
     tested = json.load(open(a[3], encoding="utf-8")) if len(a) > 3 else None
     chars = json.load(open(report, encoding="utf-8"))["chars"]
+    beside = pathlib.Path(a[3]).with_name("conserto.json") if tested is not None else None
+    if beside and beside.is_file():
+        tested |= json.loads(beside.read_text(encoding="utf-8"))
     files = {i["name"]: i for i in json.load(open(assets, encoding="utf-8"))}
     shown = lambda c: (c["display"] or c["name"]).strip()
     many = collections.Counter(shown(c).lower() for c in chars)
@@ -55,6 +62,8 @@ def main(a):
     for c in chars:
         f, stem = files.get(c["zip"]), c["zip"][:-4]
         t = {} if tested is None else tested.get(c["zip"], {"ok": False})
+        if t.get("fixed"):
+            f = t["fixed"] | {"url": MENDED + c["zip"]}
         if not f or not f.get("sha256") or not t.get("ok", True) or DOUBTFUL.search(t.get("verdict", "")):
             left.append(c["zip"])
             continue
