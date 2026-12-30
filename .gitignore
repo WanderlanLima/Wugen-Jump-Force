@@ -4,3 +4,9 @@ temporario/
 enviados.json
 relatorio.json
 __pycache__/
+motor/
+pronto/
+saida/
+partes/
+luta/target/
+luta/Cargo.lock

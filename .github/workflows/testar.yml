@@ -1,0 +1,94 @@
+# Converte e põe para lutar todos os personagens dos releases. Só lê os
+# releases; o resultado fica nos artefatos da execução.
+name: Testar personagens
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/testar.yml', 'testar.py', 'luta/**']
+concurrency:
+  group: testar
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  motor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: WanderlanLima/Wugen-engine
+          path: motor
+      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: motor
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libasound2-dev
+      - run: cd motor && reference/fetch.sh mugen && scripts/stage-data.sh
+      - run: cd motor && cargo build --locked --release -p rugen
+      - run: cp motor/Cargo.lock luta/ && cd luta && cargo build --release --target-dir ../motor/target
+      - run: |
+          mkdir -p pronto/reference/mugen-1.1b1/chars pronto/reference/mugen-1.1b1/data pronto/dist
+          cp motor/target/release/rugen motor/target/release/luta pronto/
+          cp -r motor/reference/mugen-1.1b1/chars/kfm pronto/reference/mugen-1.1b1/chars/
+          cp -r motor/reference/mugen-1.1b1/data/. pronto/reference/mugen-1.1b1/data/
+          cp -r motor/dist/pkgdata pronto/dist/
+          python3 testar.py lista pronto/assets.json
+      - uses: actions/cache/save@v4
+        with:
+          path: pronto
+          key: pronto-${{ github.run_id }}-${{ github.run_attempt }}
+    outputs:
+      key: pronto-${{ github.run_id }}-${{ github.run_attempt }}
+  parte:
+    needs: motor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: pronto
+          key: ${{ needs.motor.outputs.key }}
+          fail-on-cache-miss: true
+      - run: sudo apt-get update && sudo apt-get install -y libudev1 libasound2t64
+      - env:
+          RUGEN: ${{ github.workspace }}/pronto/rugen
+          LUTA: ${{ github.workspace }}/pronto/luta
+          DADOS: ${{ github.workspace }}/pronto/dist/pkgdata
+          MOTOR: ${{ github.workspace }}/pronto
+        run: python3 testar.py parte pronto/assets.json ${{ matrix.n }} 16 saida
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte-${{ matrix.n }}
+          path: |
+            saida/resultados-*.jsonl
+            saida/retratos
+  juntar:
+    needs: parte
+    if: always() && needs.parte.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: parte-*
+          path: partes
+      - run: |
+          gh release download jump-force-2 -p relatorio.json || gh release download jump-force -p relatorio.json
+          python3 testar.py juntar relatorio.json - partes saida | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p saida/retratos && find partes -name '*.png' -exec cp -t saida/retratos {} +
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultado
+          path: saida

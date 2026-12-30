@@ -1,0 +1,8 @@
+[package]
+name = "luta"
+version = "0.1.0"
+edition = "2024"
+[workspace]
+[dependencies]
+rugen-sim = { path = "../motor/crates/sim" }
+rugen-formats = { path = "../motor/crates/formats" }
