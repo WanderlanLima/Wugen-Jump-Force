@@ -3,9 +3,6 @@
 name: Consertar personagens
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/consertar.yml', 'consertar.py', 'conserto/**']
 concurrency:
   group: consertar
   cancel-in-progress: true
