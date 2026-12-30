@@ -78,6 +78,13 @@ def main(a):
         })
     items.sort(key=lambda i: i["name"].lower())
     packs = pack(items, pathlib.Path(a[4]), out, a[5]) if len(a) > 5 else []
+    # who the online play refuses: once there, it stays (someone may have an older file)
+    known = pathlib.Path(__file__).with_name("offline_only.txt")
+    old = known.read_text(encoding="utf-8").splitlines()
+    prints = {l for l in old if len(l) == 16 and not l.startswith("#")}
+    prints |= {t["fingerprint"][:16] for t in (tested or {}).values() if t.get("fingerprint")}
+    known.write_text("\n".join([l for l in old if l.startswith("#")] + sorted(prints)) + "\n", encoding="utf-8")
+    (out / "offline_only.txt").write_bytes(known.read_bytes())
     with open(out / "jumpforce.json", "w", encoding="utf-8") as f:
         json.dump({"version": 1, "items": items, "packs": packs}, f, ensure_ascii=False,
                   separators=(",", ":"))
