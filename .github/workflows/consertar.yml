@@ -3,6 +3,13 @@
 name: Consertar personagens
 on:
   workflow_dispatch:
+    inputs:
+      quais:
+        description: fora (todos os de fora.txt) ou originais (os que têm o .dll do autor)
+        default: originais
+      release:
+        description: onde pôr os zips
+        default: consertados-2
 concurrency:
   group: consertar
   cancel-in-progress: true
@@ -11,6 +18,8 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
   GH_REPO: ${{ github.repository }}
+  QUAIS: ${{ inputs.quais }}
+  RELEASE: ${{ inputs.release }}
 jobs:
   motor:
     runs-on: ubuntu-24.04
@@ -36,7 +45,7 @@ jobs:
           cp -r motor/reference/mugen-1.1b1/data/. pronto/reference/mugen-1.1b1/data/
           cp -r motor/dist/pkgdata pronto/dist/
           python3 testar.py lista pronto/assets.json
-      - run: gh release view consertados || gh release create consertados --latest=false --title "Personagens consertados" --notes "Cópias consertadas de zips que o jogo não abria. Feitas por consertar.py; não edite à mão."
+      - run: gh release view "$RELEASE" || gh release create "$RELEASE" --latest=false --title "Personagens consertados" --notes "Cópias consertadas de zips que o jogo não abria. Feitas por consertar.py; não edite à mão."
       - uses: actions/cache/save@v4
         with:
           path: pronto
@@ -67,7 +76,7 @@ jobs:
         run: python3 testar.py conserto pronto/assets.json ${{ matrix.n }} 12 saida
       - run: |
           ls saida/zips
-          for f in saida/zips/*.zip; do [ -e "$f" ] && gh release upload consertados "$f" --clobber; done
+          for f in saida/zips/*.zip; do [ -e "$f" ] && gh release upload "$RELEASE" "$f" --clobber; done
       - if: always()
         uses: actions/upload-artifact@v4
         with:

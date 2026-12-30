@@ -3,7 +3,8 @@
   python consertar.py ENTRADA.zip SAIDA.zip common1.cns
 
 - arquivo de estados comuns que o envio descartou (o autor o chamou de .dll):
-  entra outro no lugar (o padrão do MUGEN ou o de outro personagem);
+  volta o original (um .dll, de conserto/originais) ou entra outro no lugar
+  (o padrão do MUGEN ou o de outro personagem);
 - .def de sobra, que pede arquivos que não estão na pasta: sai;
 - .def com acentos em ANSI: passa para UTF-8.
 Diz o que fez, uma linha por conserto; código 3 quando não havia o que fazer.
@@ -57,7 +58,11 @@ def main(src, dst, common):
         if ansi:
             new[n] = text.encode("utf-8")
             did.append(f"passou {n} para UTF-8")
-        if "stcommon" in lost and "cns" not in lost:
+        if common.lower().endswith(".dll"):  # the author's own file, wherever it was asked for
+            for path in {v for v in lost.values() if v.lower().endswith(".dll")}:
+                add[path] = open(common, "rb").read()
+                did.append(f"devolveu o original {path}")
+        elif "stcommon" in lost and "cns" not in lost:
             add[lost["stcommon"]] = open(common, "rb").read()
             did.append(f"stcommon: pôs {common.replace(chr(92), '/').split('/')[-1]} como {lost['stcommon']}")
     if not did:

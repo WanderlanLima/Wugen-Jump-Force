@@ -148,7 +148,8 @@ def mend(a, base):
         code, _, err, _ = run(["curl", "-sSfL", "--retry", "4", "--retry-all-errors", "-m", "600", "-o", str(src), a["url"]], 1500)
         if code != 0 or hashlib.sha256(src.read_bytes()).hexdigest() != a["sha256"]:
             return got | {"why": f"download: {err[-200:]}"}
-        commons = [pathlib.Path(os.environ["DADOS"]) / "common1.cns", *sorted((here / "conserto/comuns").glob("*.cns"))]
+        own = here / "conserto/originais" / (a["name"][:-4] + ".dll")
+        commons = [own] if own.is_file() else [pathlib.Path(os.environ["DADOS"]) / "common1.cns", *sorted((here / "conserto/comuns").glob("*.cns"))]
         tries = []
         for c in commons:
             z = work / c.stem / a["name"]
@@ -184,7 +185,7 @@ def mend(a, base):
         if got["ok"] and best[3]:
             shutil.copy(best[2], base / "zips")
             b = best[2].read_bytes()
-            got["fixed"] = {"size": len(b), "sha256": hashlib.sha256(b).hexdigest()}
+            got["fixed"] = {"size": len(b), "sha256": hashlib.sha256(b).hexdigest(), "release": os.environ.get("RELEASE", "consertados")}
         return got
     except Exception as e:
         return got | {"why": f"{type(e).__name__}: {e}"[:300]}
@@ -196,7 +197,10 @@ def conserto(assets, n, of, base):
     base = pathlib.Path(base)
     for d in ("retratos", "zips"):
         (base / d).mkdir(parents=True, exist_ok=True)
-    names = set((pathlib.Path(__file__).parent / "conserto/fora.txt").read_text().split())
+    here = pathlib.Path(__file__).parent / "conserto"
+    names = set((here / "fora.txt").read_text().split())
+    if os.environ.get("QUAIS") == "originais":
+        names = {p.stem + ".zip" for p in (here / "originais").glob("*.dll")}
     mine = [a for a in json.load(open(assets)) if a["name"] in names][int(n)::int(of)]
     with open(base / f"conserto-{n}.jsonl", "w") as f:
         for a in mine:

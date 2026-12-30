@@ -18,7 +18,7 @@ import pathlib
 import sys
 import zipfile
 
-MENDED = "https://github.com/WanderlanLima/Wugen-Jump-Force/releases/download/consertados/"
+MENDED = "https://github.com/WanderlanLima/Wugen-Jump-Force/releases/download/"
 
 
 # loads, but froze in one state for over 20 s of its fight or never hit
@@ -63,7 +63,7 @@ def main(a):
         f, stem = files.get(c["zip"]), c["zip"][:-4]
         t = {} if tested is None else tested.get(c["zip"], {"ok": False})
         if t.get("fixed"):
-            f = t["fixed"] | {"url": MENDED + c["zip"]}
+            f = t["fixed"] | {"url": MENDED + t["fixed"].get("release", "consertados") + "/" + c["zip"]}
         if not f or not f.get("sha256") or not t.get("ok", True) or DOUBTFUL.search(t.get("verdict", "")):
             left.append(c["zip"])
             continue
