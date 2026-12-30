@@ -1,21 +1,49 @@
 """Makes jumpforce.json, the list the game reads when somebody searches for
 "jump force".
 
-  python lista.py relatorio.json assets.json saida.json [resultados.json] [retratos.zip URL]
+  python lista.py relatorio.json assets.json PASTA [resultados.json retratos/ URL]
 
 assets.json: [{name, size, sha256, url}] of the releases. resultados.json (from
 the test): {zip name: {ok, fingerprint, face}}; those that failed stay out.
+Everything to publish goes to PASTA: jumpforce.json and the portraits, in packs
+the game gets from URL/<pack>.
 """
 import collections
 import hashlib
 import json
-import os
 import re
+import pathlib
 import sys
+import zipfile
+
+
+# portraits a pack: the first ones show while the others are on their way
+PACK = 200
+
+
+def pack(items, faces, out, base):
+    """Puts the portraits in packs and tells every item which one has its own."""
+    packs, with_face = [], [i for i in items if i["face"]]
+    for n in range(0, len(with_face), PACK):
+        part = with_face[n:n + PACK]
+        tmp = out / "retratos.tmp"
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as z:
+            for name in sorted({i["face"]["file"] for i in part}):
+                # (a fixed date: the same portraits make the same pack)
+                z.writestr(zipfile.ZipInfo(name), (faces / name).read_bytes())
+        b = tmp.read_bytes()
+        sha = hashlib.sha256(b).hexdigest()
+        name = f"retratos-{sha[:12]}.zip"
+        tmp.replace(out / name)
+        for i in part:
+            i["face"] = i["face"] | {"pack": name}
+        packs.append({"file": name, "url": f"{base}/{name}", "size": len(b), "sha256": sha})
+    return packs
 
 
 def main(a):
-    report, assets, out = a[:3]
+    report, assets, out = a[0], a[1], pathlib.Path(a[2])
+    out.mkdir(parents=True, exist_ok=True)
     tested = json.load(open(a[3], encoding="utf-8")) if len(a) > 3 else None
     chars = json.load(open(report, encoding="utf-8"))["chars"]
     files = {i["name"]: i for i in json.load(open(assets, encoding="utf-8"))}
@@ -38,15 +66,11 @@ def main(a):
             "fingerprint": t.get("fingerprint", ""), "face": t.get("face"),
         })
     items.sort(key=lambda i: i["name"].lower())
-    packs = []
-    if len(a) > 5:
-        b = open(a[4], "rb").read()
-        packs.append({"file": os.path.basename(a[4]), "url": a[5], "size": len(b),
-                      "sha256": hashlib.sha256(b).hexdigest()})
-    with open(out, "w", encoding="utf-8") as f:
+    packs = pack(items, pathlib.Path(a[4]), out, a[5]) if len(a) > 5 else []
+    with open(out / "jumpforce.json", "w", encoding="utf-8") as f:
         json.dump({"version": 1, "items": items, "packs": packs}, f, ensure_ascii=False,
                   separators=(",", ":"))
-    print(len(items), "na lista;", len(left), "de fora")
+    print(len(items), "na lista;", len(left), "de fora;", sum(bool(i["face"]) for i in items), "com retrato;", len(packs), "pacotes")
 
 
 if __name__ == "__main__":
